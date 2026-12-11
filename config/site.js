@@ -14,7 +14,7 @@ module.exports = {
   phoneLink: '+918582820888',
   whatsapp: '918582820888',
   whatsappText: 'Hi Riya VIP SPA! I would like to book a massage session.',
-  email: 'info@pinkbraspa.com',
+  email: 'swamiji0610@gmail.com',
 
   address: 'Near Marol Metro Station, Andheri East, Mumbai, Maharashtra',
   landmark: '5 mins from Marol Naka Metro | Easy parking available',
