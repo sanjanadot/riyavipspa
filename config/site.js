@@ -8,7 +8,7 @@ module.exports = {
   tagline: 'Full Body Spa in Andheri East, Mumbai',
   // Live website address (used for canonical URLs, sitemap, social tags).
   // Can be overridden with the SITE_URL environment variable.
-  domain: (process.env.SITE_URL || 'https://www.pinkbraspa.com').replace(/\/$/, ''),
+  domain: (process.env.SITE_URL || 'https://riyavipspa.com').replace(/\/$/, ''),
 
   phone: '+91 85828 20888',
   phoneLink: '+918582820888',
