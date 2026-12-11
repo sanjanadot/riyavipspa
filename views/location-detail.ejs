@@ -1,31 +1,36 @@
 <%- include('partials/head') %>
-<%- include('partials/page-hero', { heading: 'Best Spa ' + loc.name.replace(' Spa', '') + ', Mumbai', sub: 'Full body massage near ' + loc.area + ' – ' + loc.distance + '.', crumbs: [{ label: 'Location', href: '/location/' }, { label: loc.name }] }) %>
+<%- include('partials/page-hero', { heading: loc.h1, sub: 'Full body massage near ' + loc.area + ' – ' + loc.distance + '.', crumbs: [{ label: 'Location', href: '/location/' }, { label: loc.name }] }) %>
 
 <section class="section">
   <div class="container split split--wide">
     <div class="prose">
       <h2>Looking for a spa near <%= loc.area %>?</h2>
-      <p><%= site.name %> is a clean, professional full body spa in Andheri East, just a short trip from <%= loc.area %>. Guests from <%= loc.landmarks.join(', ') %> and nearby neighbourhoods visit us for relaxing massages after work, on weekends and before flights.</p>
-      <h3>Why guests from <%= loc.area %> choose us</h3>
+      <% loc.intro.forEach(p => { %><p><%= p %></p><% }) %>
+      <h2>How to reach us from <%= loc.area %></h2>
+      <ul class="ticks">
+        <% loc.directions.forEach(d => { %><li><%= d %></li><% }) %>
+      </ul>
+      <p><strong>Address:</strong> <%= site.address %>. <%= site.landmark %>.<br>
+        <strong>Timings:</strong> <%= site.hours %>.<br>
+        <strong>Phone / WhatsApp:</strong> <a href="tel:<%= site.phoneLink %>"><%= site.phone %></a></p>
+      <div class="map"><iframe src="<%= site.mapEmbed %>" loading="lazy" title="Map to <%= site.name %> from <%= loc.area %>"></iframe></div>
+      <h2>Why guests from <%= loc.area %> choose <%= site.name %></h2>
       <ul class="ticks">
         <li><%= loc.distance %></li>
         <li>Trained, experienced therapists</li>
-        <li>Private, hygienic rooms</li>
+        <li>Private, hygienic rooms with fresh linen</li>
         <li>Open 7 days, <%= site.hours.split(', ')[1] %></li>
-        <li>Transparent pricing from <%= inr(site.startingPrice) %></li>
+        <li>Clear prices from <%= inr(site.startingPrice) %> – <a href="/pricing/">see the full price list</a></li>
       </ul>
-      <h3>How to reach us</h3>
-      <p><%= site.address %>. <%= site.landmark %>.</p>
-      <div class="map"><iframe src="<%= site.mapEmbed %>" loading="lazy" title="Map"></iframe></div>
     </div>
     <aside class="sidebar">
       <div class="panel panel--pink sticky">
-        <h3><%= loc.name %></h3>
+        <h2 class="sidebar__title"><%= loc.name %></h2>
         <p>Call us to book your schedule</p>
         <a href="tel:<%= site.phoneLink %>" class="btn btn--light btn--block">📞 <%= site.phone %></a>
         <a href="<%= waLink('Hi Riya VIP SPA! I am near ' + loc.area + ' and want to book a massage.') %>" target="_blank" rel="noopener" class="btn btn--wa btn--block">WhatsApp</a>
         <a href="/booking/" class="btn btn--outline-light btn--block">Book Online</a>
-        <h4>Other locations</h4>
+        <h3>Other locations</h3>
         <ul class="plain">
           <% locations.filter(l => l.slug !== loc.slug).forEach(l => { %><li><a href="/location/<%= l.slug %>/"><%= l.name %></a></li><% }) %>
         </ul>
@@ -36,12 +41,12 @@
 
 <section class="section section--soft">
   <div class="container">
-    <div class="section__head"><h2>Massage Services Near <%= loc.area %></h2></div>
+    <div class="section__head"><h2>Popular Massages with Guests from <%= loc.area %></h2></div>
     <div class="grid grid--4">
-      <% grid.slice(0, 8).forEach(s => { %><%- include('partials/service-card', { s }) %><% }) %>
+      <% popular.forEach(s => { %><%- include('partials/service-card', { s }) %><% }) %>
     </div>
   </div>
 </section>
 
-<%- include('partials/faq', { items: faqs.slice(0, 6) }) %>
+<%- include('partials/faq', { items: loc.faqs.concat(faqs.slice(2, 5)), faqTitle: 'Spa Near ' + loc.area + ' – FAQs' }) %>
 <%- include('partials/footer') %>

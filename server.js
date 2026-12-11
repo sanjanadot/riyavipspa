@@ -7,6 +7,7 @@ const site = require('./config/site');
 const services = require('./data/services');
 const locations = require('./data/locations');
 const { faqs, testimonials, offers, steps, posts } = require('./data/content');
+posts.sort((a, b) => b.date.localeCompare(a.date)); // newest first everywhere
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -116,9 +117,10 @@ app.get('/location/:slug/', (req, res, next) => {
   const loc = locations.find((l) => l.slug === req.params.slug);
   if (!loc) return next();
   res.render('location-detail', {
-    title: `Best Spa Near ${loc.area}, Mumbai | ${N}`,
-    description: metaDesc(`Looking for a spa near ${loc.area}?`, `${N} offers full body, Swedish, Thai, deep tissue and couple massage – ${loc.distance.toLowerCase()}.`, `Call ${site.phone} to book.`),
-    loc, locations, grid: services.grid, faqs,
+    title: `${loc.title} | ${N}`.length <= 60 ? `${loc.title} | ${N}` : loc.title,
+    description: metaDesc(loc.metaDesc),
+    loc, locations, faqs,
+    popular: loc.popular.map((slug) => services.all.find((s) => s.slug === slug)).filter(Boolean),
   });
 });
 
@@ -225,16 +227,51 @@ app.post('/booking/', handleForm('booking'));
 app.post('/contact-us/', handleForm('contact'));
 
 // ---------- SEO ----------
-app.get('/robots.txt', (req, res) => res.type('text/plain').send(`User-agent: *\nAllow: /\nSitemap: ${site.domain}/sitemap.xml\n`));
+// Bump this date whenever page content changes, so search engines see a truthful lastmod.
+const CONTENT_UPDATED = '2026-12-11';
+const sitemapUrls = () => [
+  ['/', '1.0'], ['/services/', '0.9'], ['/pricing/', '0.8'], ['/location/', '0.8'], ['/spa-offers/', '0.7'], ['/about-us/', '0.6'],
+  ['/gallery/', '0.5'], ['/contact-us/', '0.7'], ['/booking/', '0.7'], ['/blog/', '0.6'],
+  ...services.all.map((s) => [`/services/${s.slug}/`, s.menu ? '0.8' : '0.7']),
+  ...locations.map((l) => [`/location/${l.slug}/`, '0.8']),
+  ...posts.map((p) => [`/${p.slug}/`, '0.5', p.date]),
+];
+
+app.get('/robots.txt', (req, res) => res.type('text/plain').send(`User-agent: *\nAllow: /\n\n# Plain-text summary for AI assistants: ${site.domain}/llms.txt\nSitemap: ${site.domain}/sitemap.xml\n`));
 app.get('/sitemap.xml', (req, res) => {
-  const today = new Date().toISOString().slice(0, 10);
-  const urls = [['/', '1.0'], ['/services/', '0.9'], ['/pricing/', '0.8'], ['/location/', '0.8'], ['/spa-offers/', '0.7'], ['/about-us/', '0.6'],
-    ['/gallery/', '0.5'], ['/contact-us/', '0.7'], ['/booking/', '0.7'], ['/blog/', '0.6'],
-    ...services.all.map((s) => [`/services/${s.slug}/`, s.menu ? '0.8' : '0.7']),
-    ...locations.map((l) => [`/location/${l.slug}/`, '0.7']),
-    ...posts.map((p) => [`/${p.slug}/`, '0.5'])];
-  res.type('application/xml').send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([u, pr]) => `  <url><loc>${site.domain}${u}</loc><lastmod>${today}</lastmod><priority>${pr}</priority></url>`).join('\n')}\n</urlset>`);
+  res.type('application/xml').send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapUrls().map(([u, pr, d]) => `  <url><loc>${site.domain}${u}</loc><lastmod>${d || CONTENT_UPDATED}</lastmod><priority>${pr}</priority></url>`).join('\n')}\n</urlset>`);
 });
+
+// IndexNow (Bing, Yandex, Seznam, Naver): key file proves we own the domain.
+// After a deploy run `npm run indexnow` to tell these engines which pages changed.
+app.get(`/${site.indexNowKey}.txt`, (req, res) => res.type('text/plain').send(site.indexNowKey));
+
+// llms.txt – short factual summary for AI assistants / answer engines
+app.get('/llms.txt', (req, res) => {
+  const line = (u, t) => `- [${t}](${site.domain}${u})`;
+  res.type('text/plain; charset=utf-8').send([
+    `# ${site.name}`,
+    '',
+    `> ${site.name} is a full body spa and massage centre near Marol Naka Metro Station, Andheri East, Mumbai. Open ${site.hours}. Phone / WhatsApp ${site.phone}. Massages from ₹${site.startingPrice}.`,
+    '',
+    'This file lists the pages that answer common questions about the spa. Prices, timings and directions on the linked pages are the current official information.',
+    '',
+    '## Key pages',
+    line('/', 'Home'), line('/pricing/', 'Massage price list'), line('/spa-offers/', 'Current offers'),
+    line('/booking/', 'Book an appointment'), line('/contact-us/', 'Contact, address and map'),
+    '',
+    '## Massage services',
+    ...services.all.map((s) => `- [${s.name}](${site.domain}/services/${s.slug}/): ₹${s.price}, ${s.duration}. ${s.short}`),
+    '',
+    '## Locations served',
+    ...locations.map((l) => `- [${l.name}](${site.domain}/location/${l.slug}/): ${l.distance}.`),
+    '',
+    '## Guides',
+    ...posts.map((p) => line(`/${p.slug}/`, p.title)),
+    '',
+  ].join('\n'));
+});
+app.locals.sitemapUrls = sitemapUrls;
 
 // ---------- Blog posts live at root (/post-slug/) ----------
 app.get('/:slug/', (req, res, next) => {

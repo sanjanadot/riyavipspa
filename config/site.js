@@ -20,6 +20,8 @@ module.exports = {
 
   // Google Search Console HTML-tag verification code
   googleSiteVerification: 'DiG5IJZLAi_-ftc5ZzF5hIuMW6H54Wn6I9VzRttpPF8',
+  // IndexNow key (Bing/Yandex instant indexing) – served at /<key>.txt
+  indexNowKey: 'a7c293d3b296d0bfdf7b0e91f57640d4',
 
   address: 'Near Marol Metro Station, Andheri East, Mumbai, Maharashtra',
   landmark: '5 mins from Marol Naka Metro | Easy parking available',
@@ -38,7 +40,7 @@ module.exports = {
     { value: 5000, suffix: '+', label: 'Customers Served' },
     { value: 25, suffix: '+', label: 'Expert Therapists' },
     { value: 98, suffix: '%', label: 'Client Satisfaction' },
-    { value: 6, suffix: '', label: 'Areas Covered' },
+    { value: 7, suffix: '', label: 'Areas Covered' },
   ],
 
   // Plain-text areas (home & services pages)
