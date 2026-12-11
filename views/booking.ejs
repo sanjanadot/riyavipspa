@@ -1,5 +1,5 @@
 <%- include('partials/head') %>
-<%- include('partials/page-hero', { heading: 'Book Your Spa Appointment', sub: 'Reserve your slot in under a minute.', crumbs: [{ label: 'Booking' }] }) %>
+<%- include('partials/page-hero', { heading: 'Book Your Spa Appointment in Andheri East', sub: 'Reserve your slot in under a minute.', crumbs: [{ label: 'Booking' }] }) %>
 
 <section class="section">
   <div class="container split">
@@ -34,6 +34,14 @@
         <% steps.forEach((s, i) => { %><li><span class="steps__n"><%= i + 1 %></span><div><h3><%= s.title %></h3><p><%= s.text %></p></div></li><% }) %>
       </ol>
     </div>
+  </div>
+</section>
+
+<section class="section section--soft">
+  <div class="container narrow prose">
+    <h2>Before Your Visit</h2>
+    <p>Please arrive about ten minutes before your appointment so we can confirm your therapy and note any preferences. Avoid a heavy meal just before your massage and let your therapist know about injuries, allergies, pregnancy or any medical condition.</p>
+    <p>Not sure which therapy to book? Compare our <a href="/services/">massage services</a> and <a href="/pricing/">prices</a>, or simply choose “Full Body Massage” and our team will help you adjust on the day. Need to change your slot? Call or WhatsApp us and we will happily reschedule.</p>
   </div>
 </section>
 

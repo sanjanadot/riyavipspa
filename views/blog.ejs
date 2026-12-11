@@ -1,12 +1,16 @@
 <%- include('partials/head') %>
-<%- include('partials/page-hero', { heading: 'Blog', sub: 'Spa, massage and wellness tips.', crumbs: [{ label: 'Blog' }] }) %>
+<%- include('partials/page-hero', { heading: 'Spa & Massage Tips Blog – ' + site.name, sub: 'Spa, massage and wellness tips.', crumbs: [{ label: 'Blog' }] }) %>
 
 <section class="section">
   <div class="container">
+    <div class="section__head">
+      <h2>Latest Articles from Our Therapists</h2>
+      <p>Practical advice on massage, relaxation and self-care from the team at <%= site.name %> in Andheri East. Learn how to choose the right therapy, what to expect on your first visit and how to get the most from every session.</p>
+    </div>
     <div class="grid grid--3">
       <% posts.forEach(p => { %>
         <article class="card post-card">
-          <a href="/<%= p.slug %>/" class="card__media card__media--ph"><%- include('partials/icon', { name: 'lotus' }) %></a>
+          <div class="card__media card__media--ph"><%- include('partials/icon', { name: 'lotus' }) %></div>
           <div class="card__body">
             <time><%= new Date(p.date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) %></time>
             <h3><a href="/<%= p.slug %>/"><%= p.title %></a></h3>
@@ -15,6 +19,10 @@
           </div>
         </article>
       <% }) %>
+    </div>
+    <div class="narrow prose mt">
+      <h2>Have a Question for Our Team?</h2>
+      <p>If there is a topic you would like us to write about – from massage for back pain to aftercare tips – <a href="/contact-us/">send us a message</a>. You can also browse our <a href="/services/">massage services</a> or <a href="/booking/">book a session</a> and ask your therapist in person.</p>
     </div>
   </div>
 </section>

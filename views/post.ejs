@@ -4,12 +4,14 @@
 <section class="section">
   <div class="container split split--wide">
     <article class="prose">
-      <% post.body.forEach(p => { %><p><%= p %></p><% }) %>
+      <% post.body.forEach(p => { %>
+        <% if (p.startsWith('## ')) { %><h2><%= p.slice(3) %></h2><% } else { %><p><%= p %></p><% } %>
+      <% }) %>
       <p><a href="/booking/" class="btn btn--primary">Book Your Session</a></p>
     </article>
     <aside class="sidebar">
       <div class="panel">
-        <h3>Recent Posts</h3>
+        <h2 class="sidebar__title">Recent Posts</h2>
         <ul class="plain">
           <% posts.filter(p => p.slug !== post.slug).forEach(p => { %><li><a href="/<%= p.slug %>/"><%= p.title %></a></li><% }) %>
         </ul>
@@ -17,6 +19,15 @@
     </aside>
   </div>
 </section>
+<script type="application/ld+json">
+<%- JSON.stringify({
+  '@context': 'https://schema.org', '@type': 'BlogPosting',
+  headline: post.title, description: post.metaDesc, datePublished: post.date, dateModified: post.date,
+  image: site.domain + '/images/og-image.png', mainEntityOfPage: canonical,
+  author: { '@type': 'Organization', name: site.name, url: site.domain + '/' },
+  publisher: { '@type': 'Organization', name: site.name, logo: { '@type': 'ImageObject', url: site.domain + '/images/apple-touch-icon.png' } }
+}) %>
+</script>
 
 <%- include('partials/cta') %>
 <%- include('partials/footer') %>

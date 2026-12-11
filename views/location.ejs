@@ -1,5 +1,5 @@
 <%- include('partials/head') %>
-<%- include('partials/page-hero', { heading: 'Convenient Locations from Andheri, Marol, Chakala, JB Nagar, Sakinaka, Ghatkopar & Powai', sub: 'Body spa in Mumbai – get 15% to 20% off on your first visit.', crumbs: [{ label: 'Location' }] }) %>
+<%- include('partials/page-hero', { heading: 'Spa Near Andheri, Marol, Chakala, Sakinaka & Powai', sub: 'Convenient for Andheri, Marol, Chakala, J.B. Nagar, Sakinaka, Ghatkopar & Powai – 15% to 20% off your first visit.', crumbs: [{ label: 'Location' }] }) %>
 
 <section class="section">
   <div class="container split">
@@ -21,7 +21,7 @@
     <div class="grid grid--3">
       <% locations.forEach(l => { %>
         <article class="card loc-card">
-          <a href="/location/<%= l.slug %>/" class="card__media card__media--ph"><%- include('partials/icon', { name: 'lotus' }) %><span class="loc-card__pin">📍 <%= l.area %></span></a>
+          <div class="card__media card__media--ph"><%- include('partials/icon', { name: 'lotus' }) %><span class="loc-card__pin">📍 <%= l.area %></span></div>
           <div class="card__body">
             <h3><a href="/location/<%= l.slug %>/"><%= l.name %></a></h3>
             <p>Call us to book your schedule · <%= l.distance %></p>

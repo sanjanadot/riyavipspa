@@ -12,3 +12,11 @@
     </div>
   </div>
 </section>
+<script type="application/ld+json">
+<%- JSON.stringify({
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: [{ label: 'Home', href: '/' }, ...(crumbs || [])].map((c, i) => ({
+    '@type': 'ListItem', position: i + 1, name: c.label, item: site.domain + (c.href || path)
+  }))
+}) %>
+</script>

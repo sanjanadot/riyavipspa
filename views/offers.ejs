@@ -1,8 +1,13 @@
 <%- include('partials/head') %>
-<%- include('partials/page-hero', { heading: 'Spa Offers & Deals', sub: 'Limited time offers on massage and spa therapies.', crumbs: [{ label: 'Offers' }] }) %>
+<%- include('partials/page-hero', { heading: 'Spa Offers & Massage Deals in Andheri East', sub: 'Limited time offers on massage and spa therapies.', crumbs: [{ label: 'Offers' }] }) %>
 
 <section class="section">
   <div class="container">
+    <div class="section__head">
+      <span class="eyebrow">This Month</span>
+      <h2>Current Spa Offers at <%= site.name %></h2>
+      <p>Relaxation should be affordable. These offers are available for a limited time at our spa near Marol Metro, Andheri East – mention the offer when you call or WhatsApp to book.</p>
+    </div>
     <div class="grid grid--3">
       <div class="plan plan--hot"><span class="tag">Hot Deal</span><h3>20% Off</h3><p>On all couple massages, Monday to Thursday.</p><a href="/booking/?service=couple-massage-in-mumbai" class="btn btn--light">Grab Offer</a></div>
       <div class="plan"><span class="tag">New Guests</span><h3>15% Off</h3><p>Your first visit to <%= site.name %> – any therapy.</p><a href="/booking/" class="btn btn--outline">Grab Offer</a></div>
@@ -12,12 +17,27 @@
 </section>
 
 <section class="section section--soft">
+  <div class="container narrow prose">
+    <h2>How to Make the Most of Our Spa Offers</h2>
+    <p>Weekday mornings are the quietest time at the spa, which is why our happy-hour discount applies to sessions that start between 10 AM and 1 PM. If your schedule is flexible, it is the easiest way to save on a <a href="/services/swedish-massage/">Swedish massage</a>, <a href="/services/deep-tissue-massage/">deep tissue massage</a> or any other therapy.</p>
+    <p>Planning something special? Our weekday <a href="/services/couple-massage-in-mumbai/">couple massage</a> offer gives you 20% off a private side-by-side session – a thoughtful anniversary or birthday gift. First-time guests can also take 15% off their first visit, whichever therapy they choose.</p>
+    <h3>Offer terms</h3>
+    <ul>
+      <li>Offers cannot be combined with each other or with packages.</li>
+      <li>Valid on prior booking by phone, WhatsApp or our online form.</li>
+      <li>Please mention the offer at the time of booking.</li>
+      <li>Offers may change without notice – check this page for the latest deals.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
   <div class="container">
     <div class="section__head"><h2>Every Visit Includes</h2></div>
     <div class="grid grid--4">
       <% offers.forEach(o => { %><div class="offer"><h3><%= o.title %></h3><p><%= o.text %></p></div><% }) %>
     </div>
-    <p class="small center mt">Offers cannot be combined. Valid on prior booking only. Terms may change without notice.</p>
+    <p class="center mt">See our full <a href="/pricing/">price list</a> or <a href="/booking/">book your session online</a>.</p>
   </div>
 </section>
 

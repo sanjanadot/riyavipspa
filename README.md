@@ -31,3 +31,11 @@ Booking & contact form submissions are saved to `data/submissions.json`.
 - `/pricing/`, `/spa-offers/`, `/location/`, `/location/<near-area-spa>/`
 - `/about-us/`, `/gallery/`, `/contact-us/`, `/booking/`, `/blog/`, `/<blog-post-slug>/`
 - `/sitemap.xml`, `/robots.txt`
+
+## SEO
+
+- `npm run seo` — with the site running, checks every page in the sitemap (titles, descriptions, headings,
+  Open Graph/Twitter tags, structured data, alt text, links, content length, compression, headers…) and prints a score.
+- `npm run icons` — regenerates the temporary social image, apple-touch icon and favicon.
+- Set the live address with the `SITE_URL` environment variable (or `domain` in `config/site.js`);
+  canonical URLs, the sitemap and social tags all use it.

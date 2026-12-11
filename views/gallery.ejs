@@ -1,8 +1,12 @@
 <%- include('partials/head') %>
-<%- include('partials/page-hero', { heading: 'Gallery', sub: 'A peek inside ' + site.name + '.', crumbs: [{ label: 'Gallery' }] }) %>
+<%- include('partials/page-hero', { heading: 'Spa Gallery – Inside ' + site.name + ', Andheri East', sub: 'A peek inside ' + site.name + '.', crumbs: [{ label: 'Gallery' }] }) %>
 
 <section class="section">
   <div class="container">
+    <div class="section__head">
+      <h2>Take a Look Around Our Spa</h2>
+      <p>From the welcoming reception to our private massage rooms and couple suite, every corner of <%= site.name %> is designed to help you slow down. Browse the spaces you will relax in before you book.</p>
+    </div>
     <%
       // Put photos in /public/images/gallery/ and list them here, e.g. ['reception.jpg', 'room-1.jpg']
       const photos = [];
@@ -10,11 +14,22 @@
     %>
     <div class="gallery">
       <% if (photos.length) { photos.forEach(p => { %>
-        <a href="/images/gallery/<%= p %>" target="_blank"><img src="/images/gallery/<%= p %>" alt="<%= site.name %>" loading="lazy"></a>
+        <a href="/images/gallery/<%= p %>" target="_blank" rel="noopener"><img src="/images/gallery/<%= p %>" alt="<%= site.name %> – <%= p.replace(/[-_]/g, ' ').replace(/\.\w+$/, '') %>" loading="lazy" width="400" height="300"></a>
       <% }) } else { placeholders.forEach((p, i) => { %>
-        <div class="gallery__ph" style="--h: <%= 320 + (i * 37) % 40 %>"><%- include('partials/icon', { name: ['lotus','stone','heart','stone','drop','leaf','foot','leaf'][i] }) %><span><%= p %></span></div>
+        <div class="gallery__ph"><%- include('partials/icon', { name: ['lotus','stone','heart','stone','drop','leaf','foot','leaf'][i] }) %><span><%= p %></span></div>
       <% }) } %>
     </div>
+  </div>
+</section>
+
+<section class="section section--soft">
+  <div class="container narrow prose">
+    <h2>Designed for Comfort and Hygiene</h2>
+    <p><strong>Reception and lounge.</strong> Our reception is where we welcome you, confirm your therapy and take a few notes about your preferences. After your session you can rest here with water or herbal tea before heading back into the city.</p>
+    <p><strong>Private massage rooms.</strong> Each room has soft lighting, calming music and a comfortable massage table. Rooms are sanitised and linen is changed after every guest, so you always step into a fresh space.</p>
+    <p><strong>Couple suite.</strong> Our couple room fits two tables side by side for a shared <a href="/services/couple-massage-in-mumbai/">couple massage</a> – a favourite for anniversaries and birthdays.</p>
+    <p><strong>Products we use.</strong> We work with quality massage oils, aroma blends and smooth basalt stones for our <a href="/services/hot-stone-massage/">hot stone massage</a>. Let your therapist know about any allergies before you begin.</p>
+    <p>Want to see it in person? <a href="/booking/">Book a session</a> or visit us near Marol Metro, Andheri East – our team will be happy to show you around before your massage begins.</p>
   </div>
 </section>
 

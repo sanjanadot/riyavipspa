@@ -6,12 +6,13 @@
 module.exports = {
   name: 'Riya VIP SPA',
   tagline: 'Full Body Spa in Andheri East, Mumbai',
-  domain: 'https://www.pinkbraspa.com',
+  // Live website address (used for canonical URLs, sitemap, social tags).
+  // Can be overridden with the SITE_URL environment variable.
+  domain: (process.env.SITE_URL || 'https://www.pinkbraspa.com').replace(/\/$/, ''),
 
-  // TODO: replace with the real numbers
-  phone: '+91 90000 00000',
-  phoneLink: '+919000000000',
-  whatsapp: '919000000000',
+  phone: '+91 85828 20888',
+  phoneLink: '+918582820888',
+  whatsapp: '918582820888',
   whatsappText: 'Hi Riya VIP SPA! I would like to book a massage session.',
   email: 'info@pinkbraspa.com',
 

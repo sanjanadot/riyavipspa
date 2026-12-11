@@ -5,12 +5,15 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "dev": "node --watch server.js"
+    "dev": "node --watch server.js",
+    "seo": "node scripts/seo-audit.js",
+    "icons": "node scripts/make-icons.js"
   },
   "engines": {
     "node": ">=18"
   },
   "dependencies": {
+    "compression": "^1.8.2",
     "ejs": "^3.1.10",
     "express": "^4.21.2"
   }

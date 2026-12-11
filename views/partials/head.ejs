@@ -1,25 +1,56 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><%= title %></title>
   <meta name="description" content="<%= description %>">
+  <meta name="robots" content="<%= noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1' %>">
   <link rel="canonical" href="<%= canonical %>">
+  <meta name="author" content="<%= site.name %>">
+  <meta name="theme-color" content="#e83e8c">
+  <meta name="geo.region" content="IN-MH">
+  <meta name="geo.placename" content="Andheri East, Mumbai">
+
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:type" content="<%= ogType %>">
+  <meta property="og:site_name" content="<%= site.name %>">
   <meta property="og:title" content="<%= title %>">
   <meta property="og:description" content="<%= description %>">
-  <meta property="og:type" content="website">
-  <meta name="theme-color" content="#e83e8c">
+  <meta property="og:url" content="<%= canonical %>">
+  <meta property="og:image" content="<%= site.domain %>/images/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="<%= site.name %> – full body spa in Andheri East, Mumbai">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="<%= title %>">
+  <meta name="twitter:description" content="<%= description %>">
+  <meta name="twitter:image" content="<%= site.domain %>/images/og-image.png">
+
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/style.css?v=<%= cssVersion %>">
   <script type="application/ld+json">
   <%- JSON.stringify({
-    '@context': 'https://schema.org', '@type': 'DaySpa', name: site.name, url: site.domain,
-    telephone: site.phone, address: { '@type': 'PostalAddress', streetAddress: site.address, addressLocality: 'Mumbai', addressRegion: 'MH', addressCountry: 'IN' },
-    openingHours: 'Mo-Su 10:00-22:00', priceRange: '₹₹'
+    '@context': 'https://schema.org',
+    '@type': 'DaySpa',
+    '@id': site.domain + '/#spa',
+    name: site.name,
+    url: site.domain + '/',
+    logo: site.domain + '/images/apple-touch-icon.png',
+    image: site.domain + '/images/og-image.png',
+    telephone: site.phoneLink,
+    email: site.email,
+    priceRange: '₹1200 - ₹4000',
+    address: { '@type': 'PostalAddress', streetAddress: site.address, addressLocality: 'Andheri East, Mumbai', addressRegion: 'Maharashtra', postalCode: '400059', addressCountry: 'IN' },
+    geo: { '@type': 'GeoCoordinates', latitude: 19.1086, longitude: 72.8796 },
+    areaServed: site.footerAreas.map(a => ({ '@type': 'Place', name: a + ', Mumbai' })),
+    openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'], opens: '10:00', closes: '22:00' }],
+    sameAs: Object.values(site.social).filter(u => u && u !== '#')
   }) %>
   </script>
 </head>

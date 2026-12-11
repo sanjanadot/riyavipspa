@@ -1,8 +1,12 @@
 <%- include('partials/head') %>
-<%- include('partials/page-hero', { heading: 'Spa & Massage Pricing', sub: 'Honest prices. No hidden charges.', crumbs: [{ label: 'Pricing' }] }) %>
+<%- include('partials/page-hero', { heading: 'Spa & Massage Price List in Andheri East', sub: 'Honest prices. No hidden charges.', crumbs: [{ label: 'Pricing' }] }) %>
 
 <section class="section">
   <div class="container narrow">
+    <div class="section__head">
+      <h2>Massage Prices at <%= site.name %></h2>
+      <p>All prices include taxes and are per person unless stated. Choose your therapy below and book online, or call us for help picking the right massage.</p>
+    </div>
     <div class="price-table">
       <div class="price-table__head"><span>Therapy</span><span>Duration</span><span>Price</span><span></span></div>
       <% all.slice().sort((a, b) => a.price - b.price).forEach(s => { %>
@@ -14,7 +18,7 @@
         </div>
       <% }) %>
     </div>
-    <p class="small center mt">Prices are inclusive of taxes. Couple prices are for two guests. Check our <a href="/spa-offers/">offers</a> for current discounts.</p>
+    <p class="small center mt">Couple and four hand prices are for two therapists. Check our <a href="/spa-offers/">offers</a> for current discounts.</p>
   </div>
 </section>
 
@@ -26,6 +30,14 @@
       <div class="plan plan--hot"><span class="tag">Popular</span><h3>Rejuvenate</h3><p class="price">₹9,000</p><p>4 × Aroma or Deep Tissue (60 min)</p><a href="/booking/" class="btn btn--light">Choose</a></div>
       <div class="plan"><h3>Together</h3><p class="price">₹14,000</p><p>4 × Couple Massage (60 min)</p><a href="/booking/" class="btn btn--outline">Choose</a></div>
     </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container narrow prose">
+    <h2>Which Massage Fits Your Budget?</h2>
+    <p>If you are new to massage, a 45-minute <a href="/services/full-body-massage/">full body massage</a> from ₹1,500 is a great place to start. Short on time? A <a href="/services/head-massage/">head massage</a> or <a href="/services/foot-massage/">foot massage</a> from ₹1,200 gives quick relief between meetings. For stubborn knots, a 60-minute <a href="/services/deep-tissue-massage/">deep tissue massage</a> is worth the extra time.</p>
+    <p>Regular guests save the most with packages, which can be shared across visits. Prices are the same every day of the week, and the price you see here is exactly what you pay at the counter.</p>
   </div>
 </section>
 

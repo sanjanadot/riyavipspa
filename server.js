@@ -1,6 +1,7 @@
 const path = require('path');
 const fs = require('fs');
 const express = require('express');
+const compression = require('compression');
 
 const site = require('./config/site');
 const services = require('./data/services');
@@ -10,8 +11,37 @@ const { faqs, testimonials, offers, steps, posts } = require('./data/content');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+app.disable('x-powered-by');
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
+app.use(compression());
+
+// Basic security headers (also checked by SEO tools)
+app.use((req, res, next) => {
+  res.set({
+    'X-Content-Type-Options': 'nosniff',
+    'X-Frame-Options': 'SAMEORIGIN',
+    'Referrer-Policy': 'strict-origin-when-cross-origin',
+  });
+  next();
+});
+
+// One URL per page: /services -> /services/ (301)
+app.use((req, res, next) => {
+  if (req.method === 'GET' && !req.path.endsWith('/') && !path.extname(req.path)) {
+    const q = req.url.slice(req.path.length);
+    return res.redirect(301, req.path + '/' + q);
+  }
+  next();
+});
+
+// Serve a minified copy of the stylesheet (source stays readable)
+const minCss = fs.readFileSync(path.join(__dirname, 'public/css/style.css'), 'utf8')
+  .replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ').replace(/\s*([{}:;,>])\s*/g, '$1').replace(/;}/g, '}').trim();
+// Version tag changes whenever the CSS changes, so browsers never use a stale copy
+app.locals.cssVersion = require('crypto').createHash('md5').update(minCss).digest('hex').slice(0, 8);
+app.get('/css/style.css',(req, res) => res.type('text/css').set('Cache-Control', 'public, max-age=604800').send(minCss));
+
 app.use(express.static(path.join(__dirname, 'public'), { maxAge: '7d' }));
 app.use(express.urlencoded({ extended: false }));
 
@@ -26,21 +56,30 @@ app.locals.inr = (n) => '₹' + Number(n).toLocaleString('en-IN');
 app.use((req, res, next) => {
   res.locals.path = req.path;
   res.locals.canonical = site.domain + req.path;
+  res.locals.noindex = false;
+  res.locals.ogType = 'website';
   next();
 });
 
+// Build a meta description of at most 160 characters from sentences.
+const metaDesc = (...parts) => parts.reduce((acc, p) => {
+  const next = acc ? `${acc} ${p}` : p;
+  return next.length <= 160 ? next : acc;
+}, '');
+
 const page = (view, data = {}) => (req, res) => res.render(view, data);
+const N = site.name;
 
 // ---------- Pages ----------
 app.get('/', page('home', {
-  title: `Best Full Body Spa in Andheri East, Mumbai | ${site.name}`,
-  description: `${site.name} – full body massage & spa in Andheri East near Marol Metro. Swedish, Thai, deep tissue, hot stone & couple massage from ₹${site.startingPrice}.`,
+  title: `Best Full Body Spa in Andheri East, Mumbai | ${N}`,
+  description: `${N} – full body massage & spa in Andheri East near Marol Metro. Swedish, Thai, deep tissue, hot stone & couple massage from ₹${site.startingPrice}.`,
   featured: services.featured, grid: services.grid, faqs, offers, steps, testimonials,
 }));
 
 app.get('/services/', page('services', {
-  title: `Services - ${site.name}`,
-  description: `Explore all massage & spa services at ${site.name}, Andheri East.`,
+  title: `Massage & Spa Services in Andheri East | ${N}`,
+  description: `Explore ${services.all.length} massage & spa therapies at ${N}, Andheri East – Swedish, Thai, deep tissue, hot stone, couple massage and more from ₹1200.`,
   featured: services.featured, all: services.all, testimonials,
 }));
 
@@ -54,20 +93,22 @@ app.get('/services/:slug/', (req, res, next) => {
     { q: 'Is parking available?', a: 'Yes, parking is available near the spa.' },
   ];
   res.render('service', {
-    title: `Best ${service.name} in Andheri East | ${site.name}`,
-    description: `${service.name} in Andheri East, Mumbai at ${site.name}. ${service.short} Call ${site.phone}.`,
+    title: `${service.name} in Andheri East | ${N}`,
+    description: metaDesc(`${service.name} in Andheri East, Mumbai at ${N}.`, service.short, `${service.duration} from ₹${service.price}.`, `Call ${site.phone}.`, 'Book today.'),
     service, others: services.all.filter((s) => s.slug !== service.slug), serviceFaqs,
+    ogType: 'article',
   });
 });
 
 app.get('/pricing/', page('pricing', {
-  title: `Pricing - ${site.name}`, description: `Massage & spa price list at ${site.name}, Andheri East.`,
+  title: `Spa & Massage Price List in Andheri East | ${N}`,
+  description: `See the full ${N} price list – full body massage from ₹1500, head & foot massage from ₹1200 and couple massage at ₹4000. No hidden charges.`,
   all: services.all,
 }));
 
 app.get('/location/', page('location', {
-  title: `Body Spa in Mumbai Near Andheri - ${site.name}`,
-  description: `${site.name} locations near Andheri, Marol, Chakala, Sakinaka, Ghatkopar and Powai.`,
+  title: `Spa Near Andheri, Marol & Powai, Mumbai | ${N}`,
+  description: `${N} welcomes guests from Andheri, Marol, Chakala, Sakinaka, Ghatkopar and Powai. Find directions, timings and book your massage today.`,
   locations, featured: services.menu.slice(0, 6), faqs,
 }));
 
@@ -75,30 +116,45 @@ app.get('/location/:slug/', (req, res, next) => {
   const loc = locations.find((l) => l.slug === req.params.slug);
   if (!loc) return next();
   res.render('location-detail', {
-    title: `Spa ${loc.name.replace(' Spa', '')} | Full Body Massage | ${site.name}`,
-    description: `Looking for a spa near ${loc.area}? ${site.name} offers full body massage near ${loc.area}, Mumbai. Call ${site.phone}.`,
+    title: `Best Spa Near ${loc.area}, Mumbai | ${N}`,
+    description: metaDesc(`Looking for a spa near ${loc.area}?`, `${N} offers full body, Swedish, Thai, deep tissue and couple massage – ${loc.distance.toLowerCase()}.`, `Call ${site.phone} to book.`),
     loc, locations, grid: services.grid, faqs,
   });
 });
 
 app.get('/spa-offers/', page('offers', {
-  title: `Spa Offers - ${site.name}`, description: `Latest spa & massage offers at ${site.name}.`, offers,
+  title: `Spa Offers & Massage Deals in Andheri East | ${N}`,
+  description: `Save on your next massage at ${N} – 20% off couple massage on weekdays, 15% off for first-time guests and happy-hour deals in Andheri East.`,
+  offers,
 }));
 
 app.get('/about-us/', page('about', {
-  title: `About Us - ${site.name}`, description: `About ${site.name}, Andheri East.`, testimonials,
+  title: `About ${N} – Full Body Spa in Andheri East`,
+  description: `Learn about ${N} in Andheri East, Mumbai – trained therapists, hygienic private rooms and honest prices. Meet the team behind your relaxation.`,
+  testimonials,
 }));
 
-app.get('/gallery/', page('gallery', { title: `Gallery - ${site.name}`, description: `Photos of ${site.name}.` }));
+app.get('/gallery/', page('gallery', {
+  title: `Spa Gallery – Photos of ${N}, Andheri East`,
+  description: `Take a look inside ${N} in Andheri East – our reception, private massage rooms, couple suite and relaxation area before you book your visit.`,
+}));
 
-app.get('/contact-us/', page('contact', { title: `Contact Us - ${site.name}`, description: `Contact ${site.name}, Andheri East.` }));
+app.get('/contact-us/', page('contact', {
+  title: `Contact ${N} – Spa in Andheri East, Mumbai`,
+  description: `Contact ${N} near Marol Metro, Andheri East. Call or WhatsApp ${site.phone}, open daily 10 AM–10 PM. Get directions or send us a message.`,
+}));
 
 app.get('/booking/', (req, res) => res.render('booking', {
-  title: `Book Appointment - ${site.name}`, description: `Book your massage at ${site.name}.`,
+  title: `Book a Massage Appointment Online | ${N}`,
+  description: `Book your massage at ${N}, Andheri East in under a minute. Choose your therapy, date and time online, or call / WhatsApp ${site.phone}.`,
   all: services.all, selected: req.query.service || '', steps,
 }));
 
-app.get('/blog/', page('blog', { title: `Blog - ${site.name}`, description: `Spa & wellness tips from ${site.name}.`, posts }));
+app.get('/blog/', page('blog', {
+  title: `Spa & Massage Tips Blog | ${N} Andheri East`,
+  description: `Read massage, spa and wellness tips from the therapists at ${N}, Andheri East – how to choose a massage, aftercare advice, offers and more.`,
+  posts,
+}));
 
 // ---------- Form handling ----------
 const saveSubmission = (type, body) => {
@@ -113,9 +169,10 @@ const saveSubmission = (type, body) => {
 
 const handleForm = (type) => (req, res) => {
   const { name, phone } = req.body;
-  if (!name || !phone) return res.status(400).render('thanks', { title: 'Missing details', description: '', ok: false, data: req.body, type });
+  const base = { description: '', data: req.body, type, noindex: true };
+  if (!name || !phone) return res.status(400).render('thanks', { ...base, title: `Missing details - ${N}`, ok: false });
   saveSubmission(type, req.body);
-  res.render('thanks', { title: `Thank You - ${site.name}`, description: '', ok: true, data: req.body, type });
+  res.render('thanks', { ...base, title: `Thank You - ${N}`, ok: true });
 };
 app.post('/booking/', handleForm('booking'));
 app.post('/contact-us/', handleForm('contact'));
@@ -123,20 +180,22 @@ app.post('/contact-us/', handleForm('contact'));
 // ---------- SEO ----------
 app.get('/robots.txt', (req, res) => res.type('text/plain').send(`User-agent: *\nAllow: /\nSitemap: ${site.domain}/sitemap.xml\n`));
 app.get('/sitemap.xml', (req, res) => {
-  const urls = ['/', '/services/', '/pricing/', '/location/', '/spa-offers/', '/about-us/', '/gallery/', '/contact-us/', '/booking/', '/blog/',
-    ...services.all.map((s) => `/services/${s.slug}/`),
-    ...locations.map((l) => `/location/${l.slug}/`),
-    ...posts.map((p) => `/${p.slug}/`)];
-  res.type('application/xml').send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${site.domain}${u}</loc></url>`).join('\n')}\n</urlset>`);
+  const today = new Date().toISOString().slice(0, 10);
+  const urls = [['/', '1.0'], ['/services/', '0.9'], ['/pricing/', '0.8'], ['/location/', '0.8'], ['/spa-offers/', '0.7'], ['/about-us/', '0.6'],
+    ['/gallery/', '0.5'], ['/contact-us/', '0.7'], ['/booking/', '0.7'], ['/blog/', '0.6'],
+    ...services.all.map((s) => [`/services/${s.slug}/`, s.menu ? '0.8' : '0.7']),
+    ...locations.map((l) => [`/location/${l.slug}/`, '0.7']),
+    ...posts.map((p) => [`/${p.slug}/`, '0.5'])];
+  res.type('application/xml').send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([u, pr]) => `  <url><loc>${site.domain}${u}</loc><lastmod>${today}</lastmod><priority>${pr}</priority></url>`).join('\n')}\n</urlset>`);
 });
 
 // ---------- Blog posts live at root (/post-slug/) ----------
 app.get('/:slug/', (req, res, next) => {
   const post = posts.find((p) => p.slug === req.params.slug);
   if (!post) return next();
-  res.render('post', { title: `${post.title} | ${site.name}`, description: post.excerpt, post, posts });
+  res.render('post', { title: post.seoTitle, description: post.metaDesc, post, posts, ogType: 'article' });
 });
 
-app.use((req, res) => res.status(404).render('404', { title: `Page Not Found - ${site.name}`, description: '' }));
+app.use((req, res) => res.status(404).render('404', { title: `Page Not Found - ${N}`, description: `Sorry, this page could not be found on ${N}.`, noindex: true }));
 
 app.listen(PORT, () => console.log(`${site.name} running at http://localhost:${PORT}`));
