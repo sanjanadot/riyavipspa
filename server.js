@@ -157,21 +157,68 @@ app.get('/blog/', page('blog', {
 }));
 
 // ---------- Form handling ----------
-const saveSubmission = (type, body) => {
-  const file = path.join(__dirname, 'data', 'submissions.json');
-  let list = [];
-  try { list = JSON.parse(fs.readFileSync(file, 'utf8')); } catch { /* first entry */ }
-  const clean = {};
-  for (const [k, v] of Object.entries(body)) clean[k] = String(v).slice(0, 1000);
-  list.push({ type, at: new Date().toISOString(), ...clean });
-  fs.writeFileSync(file, JSON.stringify(list, null, 2));
+const FIELDS = {
+  booking: { name: 'Name', phone: 'Phone', service: 'Therapy', date: 'Date', time: 'Time', guests: 'Guests', notes: 'Notes' },
+  contact: { name: 'Name', phone: 'Phone', email: 'Email', message: 'Message' },
 };
 
-const handleForm = (type) => (req, res) => {
-  const { name, phone } = req.body;
-  const base = { description: '', data: req.body, type, noindex: true };
-  if (!name || !phone) return res.status(400).render('thanks', { ...base, title: `Missing details - ${N}`, ok: false });
-  saveSubmission(type, req.body);
+// Keep a local copy (best effort – hosting like Vercel has a read-only disk, so /tmp is used there)
+const saveSubmission = (type, data) => {
+  try {
+    const file = process.env.VERCEL ? '/tmp/submissions.json' : path.join(__dirname, 'data', 'submissions.json');
+    let list = [];
+    try { list = JSON.parse(fs.readFileSync(file, 'utf8')); } catch { /* first entry */ }
+    list.push({ type, at: new Date().toISOString(), ...data });
+    fs.writeFileSync(file, JSON.stringify(list, null, 2));
+  } catch (err) {
+    console.error('Could not save submission:', err.message);
+  }
+};
+
+// Email the submission to site.notifyEmail via FormSubmit (https://formsubmit.co).
+// The very first message triggers a one-time activation email that must be confirmed.
+const emailSubmission = async (type, data) => {
+  const payload = {
+    _subject: type === 'booking'
+      ? `New booking request – ${data.Name} – ${data.Therapy || ''} ${data.Date || ''} ${data.Time || ''}`.trim()
+      : `New website message – ${data.Name}`,
+    _template: 'table',
+    _captcha: 'false',
+    'Form': type === 'booking' ? 'Booking form' : 'Contact form',
+    ...data,
+    'Submitted at': new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }),
+  };
+  if (data.Email) payload._replyto = data.Email;
+  try {
+    const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(site.notifyEmail)}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json', Origin: site.domain, Referer: site.domain + '/' },
+      body: JSON.stringify(payload),
+      signal: AbortSignal.timeout(8000),
+    });
+    const out = await res.json().catch(() => ({}));
+    if (!res.ok || String(out.success) !== 'true') console.error('Email not sent:', res.status, out.message || '');
+    return out;
+  } catch (err) {
+    console.error('Email error:', err.message);
+    return { success: false, message: err.message };
+  }
+};
+
+const handleForm = (type) => async (req, res) => {
+  const body = req.body || {};
+  const base = { description: '', data: body, type, noindex: true };
+  // Honeypot: real visitors never fill the hidden "website" field
+  if (body.website) return res.render('thanks', { ...base, title: `Thank You - ${N}`, ok: true });
+  if (!body.name || !body.phone) return res.status(400).render('thanks', { ...base, title: `Missing details - ${N}`, ok: false });
+
+  const data = {};
+  for (const [key, label] of Object.entries(FIELDS[type])) {
+    const v = String(body[key] || '').trim().slice(0, 1000);
+    if (v) data[label] = v;
+  }
+  saveSubmission(type, data);
+  await emailSubmission(type, data);
   res.render('thanks', { ...base, title: `Thank You - ${N}`, ok: true });
 };
 app.post('/booking/', handleForm('booking'));

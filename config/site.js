@@ -15,6 +15,11 @@ module.exports = {
   whatsapp: '918582820888',
   whatsappText: 'Hi Riya VIP SPA! I would like to book a massage session.',
   email: 'swamiji0610@gmail.com',
+  // Booking & contact form messages are emailed here (override with NOTIFY_EMAIL)
+  notifyEmail: process.env.NOTIFY_EMAIL || 'swamiji0610@gmail.com',
+
+  // Google Search Console HTML-tag verification code
+  googleSiteVerification: 'DiG5IJZLAi_-ftc5ZzF5hIuMW6H54Wn6I9VzRttpPF8',
 
   address: 'Near Marol Metro Station, Andheri East, Mumbai, Maharashtra',
   landmark: '5 mins from Marol Naka Metro | Easy parking available',
