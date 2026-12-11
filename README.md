@@ -19,7 +19,7 @@ npm run dev        # auto-restart on file changes
 | Location cards / location pages | `data/locations.js` |
 | FAQs, reviews, offers, booking steps, blog posts | `data/content.js` |
 | Logo (temporary) | `public/images/logo.svg` (+ `favicon.svg`) |
-| Colours / design | `public/css/style.css` (`:root` variables) |
+| Colours / design | `styles/style.css` (`:root` variables) – served minified at `/css/style.css` |
 | Photos | Add `image: '/images/services/xyz.jpg'` to a service; gallery list in `views/gallery.ejs` |
 
 Booking & contact form submissions are saved to `data/submissions.json`.

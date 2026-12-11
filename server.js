@@ -36,11 +36,11 @@ app.use((req, res, next) => {
 });
 
 // Serve a minified copy of the stylesheet (source stays readable)
-const minCss = fs.readFileSync(path.join(__dirname, 'public/css/style.css'), 'utf8')
+const minCss = fs.readFileSync(path.join(__dirname, 'styles', 'style.css'), 'utf8')
   .replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ').replace(/\s*([{}:;,>])\s*/g, '$1').replace(/;}/g, '}').trim();
 // Version tag changes whenever the CSS changes, so browsers never use a stale copy
 app.locals.cssVersion = require('crypto').createHash('md5').update(minCss).digest('hex').slice(0, 8);
-app.get('/css/style.css',(req, res) => res.type('text/css').set('Cache-Control', 'public, max-age=604800').send(minCss));
+app.get('/css/style.css',(req, res) => res.type('text/css').set('Cache-Control', 'public, max-age=31536000, immutable').send(minCss));
 
 app.use(express.static(path.join(__dirname, 'public'), { maxAge: '7d' }));
 app.use(express.urlencoded({ extended: false }));
