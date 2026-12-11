@@ -30,6 +30,21 @@ Fresha, Facebook, Instagram and anywhere else the business is listed.
 | Powai / Hiranandani | By road via Saki Vihar Road | /location/near-powai-spa/ |
 | Mumbai Airport (T2) | Metro Line 3, CSMIA T2 → Marol Naka (1 stop) | /location/near-mumbai-airport-spa/ |
 
+## Western Line station pages (added 2026-12-11)
+
+Each page gives that station's real train and metro route to Marol Naka:
+- Western Railway to Andheri, then Metro Line 1 (4 stops)
+- Metro 2A (Link Road), changing to Line 1 at Andheri West
+- Metro 7 (Western Express Highway), changing to Line 1 at Gundavali / WEH
+- Metro 3 (Aqua Line), which runs direct
+
+Stations: Dahisar, Borivali, Kandivali, Malad, Goregaon, Ram Mandir, Jogeshwari, Vile Parle,
+Santacruz, Khar, Bandra (BKC), Mahim, Dadar. Andheri already has its own page.
+URLs follow `/location/near-<station>-spa/`.
+
+⚠️ Before relying on these routes, staff should confirm the metro routes once. The pages are honest
+that the spa is in Andheri East: they are route guides, not fake branches.
+
 ## Services and prices
 
 See https://riyavipspa.com/pricing/. The prices there are the official ones and must match the

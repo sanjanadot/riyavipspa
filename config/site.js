@@ -40,7 +40,7 @@ module.exports = {
     { value: 5000, suffix: '+', label: 'Customers Served' },
     { value: 25, suffix: '+', label: 'Expert Therapists' },
     { value: 98, suffix: '%', label: 'Client Satisfaction' },
-    { value: 7, suffix: '', label: 'Areas Covered' },
+    { value: 20, suffix: '', label: 'Areas Covered' },
   ],
 
   // Plain-text areas (home & services pages)

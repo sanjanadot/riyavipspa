@@ -108,8 +108,8 @@ app.get('/pricing/', page('pricing', {
 }));
 
 app.get('/location/', page('location', {
-  title: `Spa Near Andheri, Marol & Powai, Mumbai | ${N}`,
-  description: `${N} welcomes guests from Andheri, Marol, Chakala, Sakinaka, Ghatkopar and Powai. Find directions, timings and book your massage today.`,
+  title: `Spa Near Andheri, Powai & Western Line | ${N}`,
+  description: `Find the route to ${N} from Andheri, Marol, Powai, the airport and Western line stations from Dahisar and Borivali to Bandra and Dadar.`,
   locations, featured: services.menu.slice(0, 6), faqs,
 }));
 
