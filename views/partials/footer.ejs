@@ -1,5 +1,6 @@
 </main>
 
+<% if (seoContent) { %><%- include('seo-content') %><% } %>
 <% if (pageFaqs && pageFaqs.length) { %><%- include('faq', { items: pageFaqs, faqTitle }) %><% } %>
 
 <section class="areas-strip">

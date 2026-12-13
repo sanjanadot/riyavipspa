@@ -1,0 +1,10 @@
+<section class="section seo-content">
+  <div class="container narrow prose">
+    <h2><%= seoContent.heading %></h2>
+    <% seoContent.blocks.forEach(b => { %>
+      <% if (b.h3) { %><h3><%= b.h3 %></h3><% } %>
+      <% (b.p || []).forEach(p => { %><p><%- p %></p><% }) %>
+      <% if (b.list && b.list.length) { %><ul class="ticks"><% b.list.forEach(li => { %><li><%- li %></li><% }) %></ul><% } %>
+    <% }) %>
+  </div>
+</section>
