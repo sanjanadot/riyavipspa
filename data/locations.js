@@ -577,4 +577,24 @@ const north = [
   }),
 ];
 
-module.exports = [...nearby.map((l) => ({ group: 'nearby', ...l })), ...western, ...south, ...north];
+// ---------- Target keyword: "Full Body Spa Center in/near <area>" ----------
+// "in" only where the spa really is (Marol, Andheri East); everywhere else "near",
+// so the business address is never misrepresented.
+const KW = { Marol: 'in Marol, Andheri East', Andheri: 'Near Andheri Station', 'Mumbai Airport': 'Near Mumbai Airport T2' };
+const withKeyword = (l) => {
+  const where = KW[l.area] || `Near ${l.area}`;
+  const kw = `Full Body Spa Center ${where}`;
+  const tail = ` Massage from ₹1500, open daily 10 AM–10 PM. Call 85828 20888.`;
+  const kwText = `Full body spa center ${where.replace(/^Near /, 'near ')}`;
+  const lead = l.area === 'Marol'
+    ? `${kwText} – Riya VIP SPA is a short walk from Marol Naka Metro.`
+    : l.group === 'nearby'
+      ? `${kwText} – Riya VIP SPA, by Marol Naka Metro, Andheri East.`
+      : `${kwText} – Riya VIP SPA in Andheri East, with the quickest route from ${l.area}.`;
+  let metaDesc = lead + tail;
+  if (metaDesc.length > 160) metaDesc = lead + ' Massage from ₹1500. Call 85828 20888.';
+  if (metaDesc.length > 160) metaDesc = lead + ' Call 85828 20888.';
+  return { ...l, keyword: kw, title: kw, h1: kw, metaDesc };
+};
+
+module.exports = [...nearby.map((l) => ({ group: 'nearby', ...l })), ...western, ...south, ...north].map(withKeyword);

@@ -49,6 +49,7 @@ app.use(express.urlencoded({ extended: false }));
 // Data available in every template
 app.locals.site = site;
 app.locals.menuServices = services.menu;
+app.locals.allLocations = locations;
 app.locals.recentPosts = posts.slice(0, 5);
 app.locals.waLink = (text) =>
   `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text || site.whatsappText)}`;
@@ -73,8 +74,8 @@ const N = site.name;
 
 // ---------- Pages ----------
 app.get('/', page('home', {
-  title: `Best Full Body Spa in Andheri East, Mumbai | ${N}`,
-  description: `${N} – full body massage & spa in Andheri East near Marol Metro. Swedish, Thai, deep tissue, hot stone & couple massage from ₹${site.startingPrice}.`,
+  title: `Full Body Spa Center in Andheri East, Mumbai | ${N}`,
+  description: `${N} is a full body spa center in Andheri East near Marol Naka Metro – Swedish, Thai, deep tissue & couple massage from ₹${site.startingPrice}. Open daily.`,
   featured: services.featured, grid: services.grid, faqs, offers, steps, testimonials,
 }));
 
@@ -108,8 +109,8 @@ app.get('/pricing/', page('pricing', {
 }));
 
 app.get('/location/', page('location', {
-  title: `Spa Near Andheri, Powai & Western Line | ${N}`,
-  description: `Find the route to ${N} from Andheri, Marol, Powai, the airport and Western line stations from Dahisar and Borivali to Bandra and Dadar.`,
+  title: `Full Body Spa Center Near You in Mumbai | ${N}`,
+  description: `Find the full body spa center near you – routes to ${N}, Andheri East, from Marol, Powai, the airport and Western line stations, Churchgate to Virar.`,
   locations, featured: services.menu.slice(0, 6), faqs,
 }));
 

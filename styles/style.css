@@ -323,3 +323,8 @@ p { margin: 0 0 1em; }
 .sidebar__title { font-size: 1.2rem; }
 .footer a.btn--light, .footer__cta a.btn--primary { color: var(--pink-dark); }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.chips--links li { padding: 0; }
+.chips--links a { display: inline-block; padding: .45rem 1rem; color: var(--pink-dark); text-decoration: none; }
+.chips--links li:hover { background: var(--pink-light); }
+.chips--links li::before { content: none; }
+.chips--links a::before { content: '📍 '; }

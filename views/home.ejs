@@ -8,7 +8,7 @@
   </div>
   <div class="container hero__content">
     <span class="eyebrow eyebrow--light">Welcome to <%= site.name %></span>
-    <h1>Best Full Body Spa in Andheri East, Mumbai</h1>
+    <h1>Full Body Spa Center in Andheri East, Mumbai</h1>
     <p>Relax your body, refresh your mind. Professional massage therapies by trained therapists – minutes from Marol Metro.</p>
     <div class="hero__btns">
       <a href="/booking/" class="btn btn--light">Book Appointment</a>
@@ -131,11 +131,13 @@
   <div class="container">
     <div class="section__head">
       <span class="eyebrow">Locations</span>
-      <h2>Areas We Serve</h2>
+      <h2>Full Body Spa Center Near You</h2>
+      <p><%= site.name %> is a full body spa center in Andheri East, near Marol Naka Metro. Pick your area or station to see the quickest route to us.</p>
     </div>
-    <ul class="chips chips--center">
-      <% site.areasServed.forEach(a => { %><li><%= a %></li><% }) %>
+    <ul class="chips chips--center chips--links">
+      <% allLocations.forEach(l => { %><li><a href="/location/<%= l.slug %>/"><%= l.area %></a></li><% }) %>
     </ul>
+    <p class="center small">Also serving: <%= site.areasServed.join(' · ') %></p>
   </div>
 </section>
 
