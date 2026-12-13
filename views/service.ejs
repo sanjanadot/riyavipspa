@@ -12,6 +12,7 @@
 <section class="section">
   <div class="container split split--wide">
     <div class="prose">
+      <% if (service.img) { %><figure class="figure"><%- include('partials/img', { im: service.img, big: true, eager: true, sizes: '(max-width: 900px) 100vw, 700px' }) %><figcaption><%= service.name %> at <%= site.name %>, Andheri East – <%= inr(service.price) %> for <%= service.duration %>.</figcaption></figure><% } %>
       <h2><%= service.name %> in Andheri East</h2>
       <p><%= service.intro %></p>
       <p>Visit <%= site.name %> near Marol Metro, or explore our <a href="/services/deep-tissue-massage/">deep tissue massage</a> and <a href="/services/thai-massage/">Thai massage</a> if you are looking for something more intense.</p>
@@ -34,7 +35,6 @@
     </div>
     <aside class="sidebar">
       <div class="panel panel--pink sticky">
-        <div class="card__media card__media--ph card__media--big"><%- include('partials/icon', { name: service.icon }) %></div>
         <h3><%= service.name %></h3>
         <p class="price"><%= inr(service.price) %> <small>/ <%= service.duration %></small></p>
         <a href="/booking/?service=<%= service.slug %>" class="btn btn--light btn--block">Book Now</a>

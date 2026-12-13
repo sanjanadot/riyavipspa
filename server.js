@@ -9,6 +9,12 @@ const locations = require('./data/locations');
 const { faqs, testimonials, offers, steps, posts } = require('./data/content');
 posts.sort((a, b) => b.date.localeCompare(a.date)); // newest first everywhere
 
+// Attach photos (file names, alt text) – see data/images.js
+const { serviceImage, locationImage, postImage } = require('./lib/images');
+services.all.forEach((s) => { s.img = serviceImage(s); });
+locations.forEach((l, i) => { l.img = locationImage(l, i); });
+posts.forEach((p, i) => { p.img = postImage(p, i); });
+
 const app = express();
 const PORT = process.env.PORT || 3000;
 
@@ -60,6 +66,7 @@ app.use((req, res, next) => {
   res.locals.canonical = site.domain + req.path;
   res.locals.noindex = false;
   res.locals.ogType = 'website';
+  res.locals.ogImage = null; // { src, alt } – page photo used for og:image
   next();
 });
 
@@ -98,7 +105,7 @@ app.get('/services/:slug/', (req, res, next) => {
     title: `${service.name} in Andheri East | ${N}`,
     description: metaDesc(`${service.name} in Andheri East, Mumbai at ${N}.`, service.short, `${service.duration} from ₹${service.price}.`, `Call ${site.phone}.`, 'Book today.'),
     service, others: services.all.filter((s) => s.slug !== service.slug), serviceFaqs,
-    ogType: 'article',
+    ogType: 'article', ogImage: service.img,
   });
 });
 
@@ -120,7 +127,7 @@ app.get('/location/:slug/', (req, res, next) => {
   res.render('location-detail', {
     title: `${loc.title} | ${N}`.length <= 60 ? `${loc.title} | ${N}` : loc.title,
     description: metaDesc(loc.metaDesc),
-    loc, locations, faqs,
+    loc, locations, faqs, ogImage: loc.img,
     popular: loc.popular.map((slug) => services.all.find((s) => s.slug === slug)).filter(Boolean),
   });
 });
@@ -138,8 +145,9 @@ app.get('/about-us/', page('about', {
 }));
 
 app.get('/gallery/', page('gallery', {
-  title: `Spa Gallery – Photos of ${N}, Andheri East`,
-  description: `Take a look inside ${N} in Andheri East – our reception, private massage rooms, couple suite and relaxation area before you book your visit.`,
+  title: `Massage & Spa Gallery | ${N}, Andheri East`,
+  description: `Photos of the massage therapies at ${N}, Andheri East – Swedish, deep tissue, Thai, hot stone, couple and foot massage. Tap a photo for prices.`,
+  gallery: services.all.filter((s) => s.img),
 }));
 
 app.get('/contact-us/', page('contact', {
@@ -233,14 +241,20 @@ const CONTENT_UPDATED = '2026-12-11';
 const sitemapUrls = () => [
   ['/', '1.0'], ['/services/', '0.9'], ['/pricing/', '0.8'], ['/location/', '0.8'], ['/spa-offers/', '0.7'], ['/about-us/', '0.6'],
   ['/gallery/', '0.5'], ['/contact-us/', '0.7'], ['/booking/', '0.7'], ['/blog/', '0.6'],
-  ...services.all.map((s) => [`/services/${s.slug}/`, s.menu ? '0.8' : '0.7']),
-  ...locations.map((l) => [`/location/${l.slug}/`, '0.8']),
-  ...posts.map((p) => [`/${p.slug}/`, '0.5', p.date]),
+  ...services.all.map((s) => [`/services/${s.slug}/`, s.menu ? '0.8' : '0.7', null, [s.img]]),
+  ...locations.map((l) => [`/location/${l.slug}/`, '0.8', null, [l.img]]),
+  ...posts.map((p) => [`/${p.slug}/`, '0.5', p.date, [p.img]]),
 ];
+const xmlEsc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 app.get('/robots.txt', (req, res) => res.type('text/plain').send(`User-agent: *\nAllow: /\n\n# Plain-text summary for AI assistants: ${site.domain}/llms.txt\nSitemap: ${site.domain}/sitemap.xml\n`));
 app.get('/sitemap.xml', (req, res) => {
-  res.type('application/xml').send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapUrls().map(([u, pr, d]) => `  <url><loc>${site.domain}${u}</loc><lastmod>${d || CONTENT_UPDATED}</lastmod><priority>${pr}</priority></url>`).join('\n')}\n</urlset>`);
+  res.type('application/xml').send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${sitemapUrls().map(([u, pr, d, imgs]) => {
+    // home & gallery list every service photo
+    const list = imgs || (u === '/' || u === '/gallery/' || u === '/services/' ? services.all.map((x) => x.img) : []);
+    const imgXml = list.filter(Boolean).map((im) => `<image:image><image:loc>${site.domain}${im.src}</image:loc></image:image>`).join('');
+    return `  <url><loc>${site.domain}${u}</loc><lastmod>${d || CONTENT_UPDATED}</lastmod><priority>${pr}</priority>${imgXml}</url>`;
+  }).join('\n')}\n</urlset>`);
 });
 
 // IndexNow (Bing, Yandex, Seznam, Naver): key file proves we own the domain.
@@ -278,7 +292,7 @@ app.locals.sitemapUrls = sitemapUrls;
 app.get('/:slug/', (req, res, next) => {
   const post = posts.find((p) => p.slug === req.params.slug);
   if (!post) return next();
-  res.render('post', { title: post.seoTitle, description: post.metaDesc, post, posts, ogType: 'article' });
+  res.render('post', { title: post.seoTitle, description: post.metaDesc, post, posts, ogType: 'article', ogImage: post.img });
 });
 
 app.use((req, res) => res.status(404).render('404', { title: `Page Not Found - ${N}`, description: `Sorry, this page could not be found on ${N}.`, noindex: true }));

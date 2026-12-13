@@ -23,7 +23,7 @@
     <div class="grid grid--3">
       <% locations.filter(l => l.group === g).forEach(l => { %>
         <article class="card loc-card">
-          <div class="card__media card__media--ph"><%- include('partials/icon', { name: 'lotus' }) %><span class="loc-card__pin">📍 <%= l.area %></span></div>
+          <a href="/location/<%= l.slug %>/" class="card__media" tabindex="-1" aria-hidden="true"><%- include('partials/img', { im: l.img }) %><span class="loc-card__pin">📍 <%= l.area %></span></a>
           <div class="card__body">
             <h3><a href="/location/<%= l.slug %>/"><%= l.name %></a></h3>
             <p><%= l.distance %></p>

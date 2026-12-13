@@ -4,6 +4,7 @@
 <section class="section">
   <div class="container split split--wide">
     <div class="prose">
+      <figure class="figure"><%- include('partials/img', { im: loc.img, big: true, eager: true, sizes: '(max-width: 900px) 100vw, 700px' }) %><figcaption><%= loc.keyword %> – <%= site.name %>, near Marol Naka Metro, Andheri East.</figcaption></figure>
       <h2>Looking for a full body spa center near <%= loc.area %>?</h2>
       <p><strong><%= site.name %></strong> is a full body spa center in Andheri East, near Marol Naka Metro<%= loc.area === 'Marol' ? '' : ', welcoming guests from ' + loc.area %>. We offer full body massage, Swedish, Thai, deep tissue, hot stone and couple massage in private, hygienic rooms – from <%= inr(site.startingPrice) %>.</p>
       <% loc.intro.forEach(p => { %><p><%= p %></p><% }) %>

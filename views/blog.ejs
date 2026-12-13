@@ -10,7 +10,7 @@
     <div class="grid grid--3">
       <% posts.forEach(p => { %>
         <article class="card post-card">
-          <div class="card__media card__media--ph"><%- include('partials/icon', { name: 'lotus' }) %></div>
+          <a href="/<%= p.slug %>/" class="card__media" tabindex="-1" aria-hidden="true"><%- include('partials/img', { im: p.img }) %></a>
           <div class="card__body">
             <time><%= new Date(p.date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) %></time>
             <h3><a href="/<%= p.slug %>/"><%= p.title %></a></h3>

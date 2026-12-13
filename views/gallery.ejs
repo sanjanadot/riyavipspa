@@ -1,23 +1,16 @@
 <%- include('partials/head') %>
-<%- include('partials/page-hero', { heading: 'Spa Gallery – Inside ' + site.name + ', Andheri East', sub: 'A peek inside ' + site.name + '.', crumbs: [{ label: 'Gallery' }] }) %>
+<%- include('partials/page-hero', { heading: 'Massage & Spa Gallery – ' + site.name + ', Andheri East', sub: 'A visual guide to the massage therapies we offer.', crumbs: [{ label: 'Gallery' }] }) %>
 
 <section class="section">
   <div class="container">
     <div class="section__head">
-      <h2>Take a Look Around Our Spa</h2>
-      <p>From the welcoming reception to our private massage rooms and couple suite, every corner of <%= site.name %> is designed to help you slow down. Browse the spaces you will relax in before you book.</p>
+      <h2>Our Massage Therapies in Pictures</h2>
+      <p>Browse the therapies on our menu – from Swedish and deep tissue to hot stone, Thai and couple massage. Photos are representative images of each therapy; tap any photo to see prices and details.</p>
     </div>
-    <%
-      // Put photos in /public/images/gallery/ and list them here, e.g. ['reception.jpg', 'room-1.jpg']
-      const photos = [];
-      const placeholders = ['Reception', 'Massage Room', 'Couple Room', 'Hot Stones', 'Aroma Oils', 'Relaxation Area', 'Foot Spa', 'Towels & Linen'];
-    %>
     <div class="gallery">
-      <% if (photos.length) { photos.forEach(p => { %>
-        <a href="/images/gallery/<%= p %>" target="_blank" rel="noopener"><img src="/images/gallery/<%= p %>" alt="<%= site.name %> – <%= p.replace(/[-_]/g, ' ').replace(/\.\w+$/, '') %>" loading="lazy" width="400" height="300"></a>
-      <% }) } else { placeholders.forEach((p, i) => { %>
-        <div class="gallery__ph"><%- include('partials/icon', { name: ['lotus','stone','heart','stone','drop','leaf','foot','leaf'][i] }) %><span><%= p %></span></div>
-      <% }) } %>
+      <% gallery.forEach(s => { %>
+        <figure><a href="/services/<%= s.slug %>/"><%- include('partials/img', { im: s.img, sizes: '(max-width: 600px) 100vw, 300px' }) %></a><figcaption><%= s.name %></figcaption></figure>
+      <% }) %>
     </div>
   </div>
 </section>

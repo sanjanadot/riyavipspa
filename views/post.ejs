@@ -4,6 +4,7 @@
 <section class="section">
   <div class="container split split--wide">
     <article class="prose">
+      <figure class="figure"><%- include('partials/img', { im: post.img, big: true, eager: true, sizes: '(max-width: 900px) 100vw, 700px' }) %></figure>
       <% post.body.forEach(p => { %>
         <% if (p.startsWith('## ')) { %><h2><%= p.slice(3) %></h2><% } else { %><p><%= p %></p><% } %>
       <% }) %>
@@ -23,7 +24,7 @@
 <%- JSON.stringify({
   '@context': 'https://schema.org', '@type': 'BlogPosting',
   headline: post.title, description: post.metaDesc, datePublished: post.date, dateModified: post.date,
-  image: site.domain + '/images/og-image.png', mainEntityOfPage: canonical,
+  image: { '@type': 'ImageObject', url: site.domain + post.img.src, width: 1200, height: 900, caption: post.img.alt }, mainEntityOfPage: canonical,
   author: { '@type': 'Organization', name: site.name, url: site.domain + '/' },
   publisher: { '@type': 'Organization', name: site.name, logo: { '@type': 'ImageObject', url: site.domain + '/images/apple-touch-icon.png' } }
 }) %>

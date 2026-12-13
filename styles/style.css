@@ -288,7 +288,7 @@ p { margin: 0 0 1em; }
 }
 @media (max-width: 960px) {
   .nav-toggle { display: block; }
-  .nav { position: fixed; inset: 76px 0 0 0; background: #fff; flex-direction: column; align-items: stretch; padding: 1rem 16px 2rem; transform: translateX(100%); transition: transform .3s; overflow-y: auto; }
+  .nav { position: absolute; top: 100%; left: 0; right: 0; height: calc(100vh - 76px); height: calc(100dvh - 76px); background: #fff; flex-direction: column; align-items: stretch; padding: 1rem 16px 2rem; transform: translateX(100%); transition: transform .3s; overflow-y: auto; }
   .nav.open { transform: none; }
   .nav > ul { flex-direction: column; }
   .nav > ul > li > a { padding: .9rem 1rem; border-bottom: 1px solid var(--pink-soft); border-radius: 0; }
@@ -328,3 +328,10 @@ p { margin: 0 0 1em; }
 .chips--links li:hover { background: var(--pink-light); }
 .chips--links li::before { content: none; }
 .chips--links a::before { content: '📍 '; }
+.figure { margin: 0 0 1.5rem; }
+.figure img { width: 100%; height: auto; border-radius: var(--radius); display: block; }
+.figure figcaption, .gallery figcaption { font-size: .85rem; color: #8a5a70; margin-top: .5rem; }
+.gallery figure { margin: 0 0 1rem; }
+.gallery img { width: 100%; height: auto; display: block; border-radius: var(--radius); }
+.gallery figcaption { padding: 0 .25rem; }
+html, body { overflow-x: clip; }
