@@ -50,6 +50,8 @@ p { margin: 0 0 1em; }
 .btn--outline-light:hover { background: #fff; color: var(--pink-dark); }
 .btn--wa { background: var(--wa); color: #fff; }
 .btn--wa:hover { background: #1ebe5b; color: #fff; }
+.btn--tg { background: #229ed9; color: #fff; display: inline-flex; align-items: center; justify-content: center; gap: .45em; }
+.btn--tg:hover { background: #1a8bc2; color: #fff; }
 .btn--sm { padding: .5em 1.1em; font-size: .875rem; }
 .btn--block { display: flex; width: 100%; margin: .5rem 0; }
 
@@ -277,6 +279,7 @@ p { margin: 0 0 1em; }
 .float-actions a { width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 20px rgba(0,0,0,.2); font-size: 1.4rem; transition: .25s; }
 .float-actions a:hover { transform: scale(1.08); }
 .float-wa { background: var(--wa); }
+.float-tg { background: #229ed9; color: #fff; }
 .float-call { background: var(--pink); color: #fff; animation: pulse 2s infinite; }
 @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(232,62,140,.6); } 70% { box-shadow: 0 0 0 16px rgba(232,62,140,0); } 100% { box-shadow: 0 0 0 0 rgba(232,62,140,0); } }
 

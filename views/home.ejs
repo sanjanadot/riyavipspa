@@ -13,7 +13,7 @@
     <h1>Full Body Spa Center in Mumbai</h1>
     <p>Relax your body, refresh your mind. Professional full body massage in Mumbai by trained therapists – at Marol Naka Metro, Andheri East.</p>
     <div class="hero__btns">
-      <a href="/booking/" class="btn btn--light">Book Appointment</a>
+      <%- tgBtn('', 'Telegram') %>
       <a href="<%= waLink() %>" target="_blank" rel="noopener" class="btn btn--wa">WhatsApp Us</a>
     </div>
     <ul class="badges">
@@ -167,6 +167,7 @@
       <div class="hero__btns">
         <a href="tel:<%= site.phoneLink %>" class="btn btn--light">📞 <%= site.phone %></a>
         <a href="<%= waLink() %>" target="_blank" rel="noopener" class="btn btn--wa">WhatsApp Booking</a>
+        <%- tgBtn('', 'Telegram') %>
       </div>
     </div>
     <div class="map"><iframe src="<%= site.mapEmbed %>" loading="lazy" title="Map to <%= site.name %>"></iframe></div>

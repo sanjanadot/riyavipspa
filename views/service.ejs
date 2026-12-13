@@ -37,7 +37,7 @@
       <div class="panel panel--pink sticky">
         <h3><%= service.name %></h3>
         <p class="price"><%= inr(service.price) %> <small>/ <%= service.duration %></small></p>
-        <a href="/booking/?service=<%= service.slug %>" class="btn btn--light btn--block">Book Now</a>
+        <%- tgBtn('btn--block', 'Telegram') %>
         <a href="tel:<%= site.phoneLink %>" class="btn btn--outline-light btn--block">📞 <%= site.phone %></a>
         <a href="<%= waLink('Hi Riya VIP SPA! I want to book ' + service.name + '.') %>" target="_blank" rel="noopener" class="btn btn--wa btn--block">WhatsApp</a>
         <p class="small">🕙 <%= site.hours %></p>

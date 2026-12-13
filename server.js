@@ -61,6 +61,10 @@ app.locals.allLocations = locations;
 app.locals.recentPosts = posts.slice(0, 5);
 app.locals.waLink = (text) =>
   `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text || site.whatsappText)}`;
+const TG_ICON = '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13 1.4 11.5c-1-.3-1.1-1 .2-1.5L20.5 2.9c.9-.3 1.6.2 1.4 1.4z"/></svg>';
+app.locals.tgIcon = TG_ICON;
+app.locals.tgBtn = (cls = '', label = 'Telegram') =>
+  `<a href="${site.telegram}" target="_blank" rel="noopener" class="btn btn--tg ${cls}">${TG_ICON} ${label}</a>`;
 app.locals.inr = (n) => '₹' + Number(n).toLocaleString('en-IN');
 
 app.use((req, res, next) => {
@@ -168,12 +172,8 @@ app.get('/contact-us/', page('contact', {
   seoContent: SEO.pages.contact(), pageFaqs: FAQ.build([], ['contact', 'location', 'booking']), faqTitle: 'Contact & Directions – FAQs',
 }));
 
-app.get('/booking/', (req, res) => res.render('booking', {
-  title: `Book a Massage Appointment Online | ${N}`,
-  description: `Book your massage at ${N}, Andheri East in under a minute. Choose your therapy, date and time online, or call / WhatsApp ${site.phone}.`,
-  all: services.all, selected: req.query.service || '', steps,
-  seoContent: SEO.pages.booking(), pageFaqs: FAQ.build([], ['booking', 'general']), faqTitle: 'Booking – FAQs',
-}));
+// The booking page was retired – old links go to Contact
+app.get('/booking/', (req, res) => res.redirect(301, '/contact-us/'));
 
 app.get('/blog/', page('blog', {
   title: `Spa & Massage Tips Blog | ${N} Andheri East`,
@@ -247,7 +247,6 @@ const handleForm = (type) => async (req, res) => {
   await emailSubmission(type, data);
   res.render('thanks', { ...base, title: `Thank You - ${N}`, ok: true });
 };
-app.post('/booking/', handleForm('booking'));
 app.post('/contact-us/', handleForm('contact'));
 
 // ---------- SEO ----------
@@ -255,7 +254,7 @@ app.post('/contact-us/', handleForm('contact'));
 const CONTENT_UPDATED = '2026-12-11';
 const sitemapUrls = () => [
   ['/', '1.0'], ['/services/', '0.9'], ['/pricing/', '0.8'], ['/location/', '0.8'], ['/spa-offers/', '0.7'], ['/about-us/', '0.6'],
-  ['/gallery/', '0.5'], ['/contact-us/', '0.7'], ['/booking/', '0.7'], ['/blog/', '0.6'],
+  ['/gallery/', '0.5'], ['/contact-us/', '0.7'], ['/blog/', '0.6'],
   ...services.all.map((s) => [`/services/${s.slug}/`, s.menu ? '0.8' : '0.7', null, [s.img]]),
   ...locations.map((l) => [`/location/${l.slug}/`, '0.8', null, [l.img]]),
   ...posts.map((p) => [`/${p.slug}/`, '0.5', p.date, [p.img]]),
@@ -288,7 +287,7 @@ app.get('/llms.txt', (req, res) => {
     '',
     '## Key pages',
     line('/', 'Home'), line('/pricing/', 'Massage price list'), line('/spa-offers/', 'Current offers'),
-    line('/booking/', 'Book an appointment'), line('/contact-us/', 'Contact, address and map'),
+    line('/contact-us/', 'Contact, address and map'),
     '',
     '## Massage services',
     ...services.all.map((s) => `- [${s.name}](${site.domain}/services/${s.slug}/): ₹${s.price}, ${s.duration}. ${s.short}`),

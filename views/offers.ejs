@@ -9,9 +9,9 @@
       <p>Relaxation should be affordable. These offers are available for a limited time at our spa near Marol Metro, Andheri East – mention the offer when you call or WhatsApp to book.</p>
     </div>
     <div class="grid grid--3">
-      <div class="plan plan--hot"><span class="tag">Hot Deal</span><h3>20% Off</h3><p>On all couple massages, Monday to Thursday.</p><a href="/booking/?service=couple-massage-in-mumbai" class="btn btn--light">Grab Offer</a></div>
-      <div class="plan"><span class="tag">New Guests</span><h3>15% Off</h3><p>Your first visit to <%= site.name %> – any therapy.</p><a href="/booking/" class="btn btn--outline">Grab Offer</a></div>
-      <div class="plan"><span class="tag">Happy Hours</span><h3>₹200 Off</h3><p>Sessions booked between 10 AM and 1 PM.</p><a href="/booking/" class="btn btn--outline">Grab Offer</a></div>
+      <div class="plan plan--hot"><span class="tag">Hot Deal</span><h3>20% Off</h3><p>On all couple massages, Monday to Thursday.</p><%- tgBtn('', 'Grab Offer') %></div>
+      <div class="plan"><span class="tag">New Guests</span><h3>15% Off</h3><p>Your first visit to <%= site.name %> – any therapy.</p><%- tgBtn('', 'Grab Offer') %></div>
+      <div class="plan"><span class="tag">Happy Hours</span><h3>₹200 Off</h3><p>Sessions booked between 10 AM and 1 PM.</p><%- tgBtn('', 'Grab Offer') %></div>
     </div>
   </div>
 </section>
@@ -37,7 +37,7 @@
     <div class="grid grid--4">
       <% offers.forEach(o => { %><div class="offer"><h3><%= o.title %></h3><p><%= o.text %></p></div><% }) %>
     </div>
-    <p class="center mt">See our full <a href="/pricing/">price list</a> or <a href="/booking/">book your session online</a>.</p>
+    <p class="center mt">See our full <a href="/pricing/">price list</a> or <a href="<%= site.telegram %>" target="_blank" rel="noopener">message us on Telegram</a>.</p>
   </div>
 </section>
 

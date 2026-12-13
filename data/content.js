@@ -27,9 +27,9 @@ const offers = [
 ];
 
 const steps = [
-  { title: 'Contact Us', text: 'Call or WhatsApp us, or fill in the booking form.' },
+  { title: 'Contact Us', text: 'Call us, or message us on WhatsApp or Telegram.' },
   { title: 'Share Your Details', text: 'Tell us the therapy, date and time you prefer.' },
-  { title: 'Confirm Your Booking', text: 'We confirm your slot instantly on call or WhatsApp.' },
+  { title: 'Confirm Your Booking', text: 'We confirm your slot on call, WhatsApp or Telegram.' },
   { title: 'Visit & Relax', text: 'Walk in, unwind and let our therapists do the rest.' },
 ];
 
@@ -76,7 +76,7 @@ const posts = [
       '## How to pay less',
       'Check our Spa Offers page for first-visit and weekday discounts, and ask about packages if you plan to visit regularly. A trustworthy spa shows its prices up front – avoid places that quote one price on the phone and add charges at the counter.',
       '## Book your session',
-      'Call or WhatsApp 85828 20888, or use the online booking form. We are open every day from 10 AM to 10 PM near Marol Naka Metro, Andheri East.',
+      'Call or WhatsApp 85828 20888, or message us on Telegram. We are open every day from 10 AM to 10 PM near Marol Naka Metro, Andheri East.',
     ],
   },
   {

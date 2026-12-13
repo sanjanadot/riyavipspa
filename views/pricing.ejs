@@ -5,7 +5,7 @@
   <div class="container narrow">
     <div class="section__head">
       <h2>Massage Prices at <%= site.name %></h2>
-      <p>All prices include taxes and are per person unless stated. Choose your therapy below and book online, or call us for help picking the right massage.</p>
+      <p>All prices include taxes and are per person unless stated. Choose your therapy below and message us on Telegram or WhatsApp, or call us for help picking the right massage.</p>
     </div>
     <div class="price-table">
       <div class="price-table__head"><span>Therapy</span><span>Duration</span><span>Price</span><span></span></div>
@@ -14,7 +14,7 @@
           <a href="/services/<%= s.slug %>/"><%= s.name %></a>
           <span><%= s.duration %></span>
           <strong><%= inr(s.price) %></strong>
-          <a href="/booking/?service=<%= s.slug %>" class="btn btn--primary btn--sm">Book</a>
+          <%- tgBtn('btn--sm', 'Telegram') %>
         </div>
       <% }) %>
     </div>
@@ -26,9 +26,9 @@
   <div class="container">
     <div class="section__head"><span class="eyebrow">Packages</span><h2>Save More with Packages</h2></div>
     <div class="grid grid--3">
-      <div class="plan"><h3>Relax</h3><p class="price">₹5,500</p><p>4 × Full Body Massage (45 min)</p><a href="/booking/" class="btn btn--outline">Choose</a></div>
-      <div class="plan plan--hot"><span class="tag">Popular</span><h3>Rejuvenate</h3><p class="price">₹9,000</p><p>4 × Aroma or Deep Tissue (60 min)</p><a href="/booking/" class="btn btn--light">Choose</a></div>
-      <div class="plan"><h3>Together</h3><p class="price">₹14,000</p><p>4 × Couple Massage (60 min)</p><a href="/booking/" class="btn btn--outline">Choose</a></div>
+      <div class="plan"><h3>Relax</h3><p class="price">₹5,500</p><p>4 × Full Body Massage (45 min)</p><%- tgBtn('', 'Choose') %></div>
+      <div class="plan plan--hot"><span class="tag">Popular</span><h3>Rejuvenate</h3><p class="price">₹9,000</p><p>4 × Aroma or Deep Tissue (60 min)</p><%- tgBtn('', 'Choose') %></div>
+      <div class="plan"><h3>Together</h3><p class="price">₹14,000</p><p>4 × Couple Massage (60 min)</p><%- tgBtn('', 'Choose') %></div>
     </div>
   </div>
 </section>

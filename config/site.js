@@ -14,6 +14,9 @@ module.exports = {
   phoneLink: '+918582820888',
   whatsapp: '918582820888',
   whatsappText: 'Hi Riya VIP SPA! I would like to book a massage session.',
+  // Telegram chat link. t.me/+<number> opens a chat with the Telegram account on this
+  // phone number. Change to https://t.me/<username> if you set a Telegram username.
+  telegram: process.env.TELEGRAM_URL || 'https://t.me/+918582820888',
   email: 'swamiji0610@gmail.com',
   // Booking & contact form messages are emailed here (override with NOTIFY_EMAIL)
   notifyEmail: process.env.NOTIFY_EMAIL || 'swamiji0610@gmail.com',

@@ -8,7 +8,7 @@
     <% if (typeof sub !== 'undefined' && sub) { %><p><%= sub %></p><% } %>
     <div class="page-hero__btns">
       <a href="tel:<%= site.phoneLink %>" class="btn btn--light">📞 <%= site.phone %></a>
-      <a href="/booking/" class="btn btn--primary">Book Now</a>
+      <%- tgBtn('', 'Telegram') %>
     </div>
   </div>
 </section>
