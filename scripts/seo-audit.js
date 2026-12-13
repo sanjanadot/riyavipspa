@@ -70,6 +70,9 @@ async function auditPage(url, linkCache) {
   ok('Text/HTML ratio ≥ 10%', ratio >= 10, ratio.toFixed(1) + '%');
   ok('HTML size < 100 KB', html.length < 100 * 1024, Math.round(html.length / 1024) + ' KB');
 
+  const faqCount = (html.match(/<details[\s>]/gi) || []).length;
+  ok('At least 12 FAQs', faqCount >= 12, faqCount);
+
   const ld = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi)];
   let ldOk = ld.length > 0;
   try { ld.forEach((m) => JSON.parse(m[1])); } catch { ldOk = false; }

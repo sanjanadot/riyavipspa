@@ -51,5 +51,4 @@
   </div>
 </section>
 
-<%- include('partials/faq', { items: [{ q: 'Which is the best full body spa center ' + (loc.area === 'Marol' ? 'in' : 'near') + ' ' + loc.area + '?', a: site.name + ' is a full body spa center in Andheri East near Marol Naka Metro, open every day from 10 AM to 10 PM. Guests from ' + loc.area + ' choose us for trained therapists, private hygienic rooms and clear prices from ₹' + site.startingPrice + '. Call ' + site.phone + ' to book.' }].concat(loc.faqs, faqs.slice(2, 5)), faqTitle: 'Full Body Spa Center ' + (loc.area === 'Marol' ? 'in' : 'Near') + ' ' + loc.area + ' – FAQs' }) %>
 <%- include('partials/footer') %>

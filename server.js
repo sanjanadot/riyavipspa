@@ -7,6 +7,7 @@ const site = require('./config/site');
 const services = require('./data/services');
 const locations = require('./data/locations');
 const { faqs, testimonials, offers, steps, posts } = require('./data/content');
+const FAQ = require('./data/faqs'); // FAQ.build(pageSpecific, tags) → 12+ FAQs per page
 posts.sort((a, b) => b.date.localeCompare(a.date)); // newest first everywhere
 
 // Attach photos (file names, alt text) – see data/images.js
@@ -66,6 +67,8 @@ app.use((req, res, next) => {
   res.locals.canonical = site.domain + req.path;
   res.locals.noindex = false;
   res.locals.ogType = 'website';
+  res.locals.pageFaqs = null; // set per page – rendered above the footer
+  res.locals.faqTitle = 'Frequently Asked Questions';
   res.locals.ogImage = null; // { src, alt } – page photo used for og:image
   next();
 });
@@ -83,28 +86,25 @@ const N = site.name;
 app.get('/', page('home', {
   title: `Full Body Spa Center in Andheri East, Mumbai | ${N}`,
   description: `${N} is a full body spa center in Andheri East near Marol Naka Metro – Swedish, Thai, deep tissue & couple massage from ₹${site.startingPrice}. Open daily.`,
-  featured: services.featured, grid: services.grid, faqs, offers, steps, testimonials, heroImages, ogImage: { src: heroImages[0].src, alt: heroImages[0].alt, w: 1920, h: 1080 },
+  featured: services.featured, grid: services.grid, offers, steps, testimonials, heroImages,
+  pageFaqs: FAQ.build([], ['general', 'services', 'location']), faqTitle: 'Full Body Spa Center in Andheri East – FAQs', ogImage: { src: heroImages[0].src, alt: heroImages[0].alt, w: 1920, h: 1080 },
 }));
 
 app.get('/services/', page('services', {
   title: `Massage & Spa Services in Andheri East | ${N}`,
   description: `Explore ${services.all.length} massage & spa therapies at ${N}, Andheri East – Swedish, Thai, deep tissue, hot stone, couple massage and more from ₹1200.`,
   featured: services.featured, all: services.all, testimonials,
+  pageFaqs: FAQ.build([], ['services', 'price', 'general']), faqTitle: 'Massage Services – FAQs',
 }));
 
 app.get('/services/:slug/', (req, res, next) => {
   const service = services.bySlug(req.params.slug);
   if (!service) return next();
-  const serviceFaqs = [
-    { q: `How long is a ${service.name} session?`, a: `A standard ${service.name} session is ${service.duration}. Longer sessions are available on request.` },
-    { q: `What is the price of ${service.name}?`, a: `${service.name} starts at ₹${service.price}. See our Pricing page for packages.` },
-    ...faqs.filter((f) => /prepare|wear|timings|appointment|trained/i.test(f.q)),
-    { q: 'Is parking available?', a: 'Yes, parking is available near the spa.' },
-  ];
   res.render('service', {
     title: `${service.name} in Andheri East | ${N}`,
     description: metaDesc(`${service.name} in Andheri East, Mumbai at ${N}.`, service.short, `${service.duration} from ₹${service.price}.`, `Call ${site.phone}.`, 'Book today.'),
-    service, others: services.all.filter((s) => s.slug !== service.slug), serviceFaqs,
+    service, others: services.all.filter((s) => s.slug !== service.slug),
+    pageFaqs: FAQ.forService(service), faqTitle: `${service.name} – FAQs`,
     ogType: 'article', ogImage: service.img,
   });
 });
@@ -113,12 +113,14 @@ app.get('/pricing/', page('pricing', {
   title: `Spa & Massage Price List in Andheri East | ${N}`,
   description: `See the full ${N} price list – full body massage from ₹1500, head & foot massage from ₹1200 and couple massage at ₹4000. No hidden charges.`,
   all: services.all,
+  pageFaqs: FAQ.build([], ['price', 'offers', 'services']), faqTitle: 'Spa Prices – FAQs',
 }));
 
 app.get('/location/', page('location', {
   title: `Full Body Spa Center Near You in Mumbai | ${N}`,
   description: `Find the full body spa center near you – routes to ${N}, Andheri East, from Marol, Powai, the airport and Western line stations, Churchgate to Virar.`,
-  locations, featured: services.menu.slice(0, 6), faqs,
+  locations, featured: services.menu.slice(0, 6),
+  pageFaqs: FAQ.build([], ['location', 'contact', 'general']), faqTitle: 'Spa Location & Directions – FAQs',
 }));
 
 app.get('/location/:slug/', (req, res, next) => {
@@ -127,7 +129,12 @@ app.get('/location/:slug/', (req, res, next) => {
   res.render('location-detail', {
     title: `${loc.title} | ${N}`.length <= 60 ? `${loc.title} | ${N}` : loc.title,
     description: metaDesc(loc.metaDesc),
-    loc, locations, faqs, ogImage: loc.img,
+    loc, locations, ogImage: loc.img,
+    pageFaqs: FAQ.build([
+      { q: `Which is the best full body spa center ${loc.area === 'Marol' ? 'in' : 'near'} ${loc.area}?`, a: `${N} is a full body spa center in Andheri East near Marol Naka Metro, open every day from 10 AM to 10 PM. Guests from ${loc.area} choose us for trained therapists, private hygienic rooms and clear prices from ₹${site.startingPrice}. Call ${site.phone} to book.` },
+      ...loc.faqs,
+    ], ['location', 'booking', 'general']),
+    faqTitle: `Full Body Spa Center ${loc.area === 'Marol' ? 'in' : 'Near'} ${loc.area} – FAQs`,
     popular: loc.popular.map((slug) => services.all.find((s) => s.slug === slug)).filter(Boolean),
   });
 });
@@ -136,35 +143,41 @@ app.get('/spa-offers/', page('offers', {
   title: `Spa Offers & Massage Deals in Andheri East | ${N}`,
   description: `Save on your next massage at ${N} – 20% off couple massage on weekdays, 15% off for first-time guests and happy-hour deals in Andheri East.`,
   offers,
+  pageFaqs: FAQ.build([], ['offers', 'price', 'booking']), faqTitle: 'Spa Offers – FAQs',
 }));
 
 app.get('/about-us/', page('about', {
   title: `About ${N} – Full Body Spa in Andheri East`,
   description: `Learn about ${N} in Andheri East, Mumbai – trained therapists, hygienic private rooms and honest prices. Meet the team behind your relaxation.`,
   testimonials,
+  pageFaqs: FAQ.build([], ['about', 'general']), faqTitle: `About ${N} – FAQs`,
 }));
 
 app.get('/gallery/', page('gallery', {
   title: `Massage & Spa Gallery | ${N}, Andheri East`,
   description: `Photos of the massage therapies at ${N}, Andheri East – Swedish, deep tissue, Thai, hot stone, couple and foot massage. Tap a photo for prices.`,
   gallery: services.all.filter((s) => s.img),
+  pageFaqs: FAQ.build([], ['gallery', 'about', 'services']), faqTitle: 'Our Spa & Therapies – FAQs',
 }));
 
 app.get('/contact-us/', page('contact', {
   title: `Contact ${N} – Spa in Andheri East, Mumbai`,
   description: `Contact ${N} near Marol Metro, Andheri East. Call or WhatsApp ${site.phone}, open daily 10 AM–10 PM. Get directions or send us a message.`,
+  pageFaqs: FAQ.build([], ['contact', 'location', 'booking']), faqTitle: 'Contact & Directions – FAQs',
 }));
 
 app.get('/booking/', (req, res) => res.render('booking', {
   title: `Book a Massage Appointment Online | ${N}`,
   description: `Book your massage at ${N}, Andheri East in under a minute. Choose your therapy, date and time online, or call / WhatsApp ${site.phone}.`,
   all: services.all, selected: req.query.service || '', steps,
+  pageFaqs: FAQ.build([], ['booking', 'general']), faqTitle: 'Booking – FAQs',
 }));
 
 app.get('/blog/', page('blog', {
   title: `Spa & Massage Tips Blog | ${N} Andheri East`,
   description: `Read massage, spa and wellness tips from the therapists at ${N}, Andheri East – how to choose a massage, aftercare advice, offers and more.`,
   posts,
+  pageFaqs: FAQ.build([], ['blog', 'services', 'general']), faqTitle: 'Massage Tips – FAQs',
 }));
 
 // ---------- Form handling ----------
@@ -292,7 +305,7 @@ app.locals.sitemapUrls = sitemapUrls;
 app.get('/:slug/', (req, res, next) => {
   const post = posts.find((p) => p.slug === req.params.slug);
   if (!post) return next();
-  res.render('post', { title: post.seoTitle, description: post.metaDesc, post, posts, ogType: 'article', ogImage: post.img });
+  res.render('post', { title: post.seoTitle, description: post.metaDesc, post, posts, ogType: 'article', ogImage: post.img, pageFaqs: FAQ.build([], ['blog', 'services', 'general']), faqTitle: 'Related Questions' });
 });
 
 app.use((req, res) => res.status(404).render('404', { title: `Page Not Found - ${N}`, description: `Sorry, this page could not be found on ${N}.`, noindex: true }));

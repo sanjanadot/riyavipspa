@@ -1,5 +1,7 @@
 </main>
 
+<% if (pageFaqs && pageFaqs.length) { %><%- include('faq', { items: pageFaqs, faqTitle }) %><% } %>
+
 <section class="areas-strip">
   <div class="container">
     <h2 class="areas-strip__title">Areas We Proudly Serve</h2>
