@@ -30,9 +30,10 @@
         <a href="tel:<%= site.phoneLink %>" class="btn btn--light btn--block">📞 <%= site.phone %></a>
         <a href="<%= waLink('Hi Riya VIP SPA! I am near ' + loc.area + ' and want to book a massage.') %>" target="_blank" rel="noopener" class="btn btn--wa btn--block">WhatsApp</a>
         <a href="/booking/" class="btn btn--outline-light btn--block">Book Online</a>
-        <h3>Other locations</h3>
+        <h3>Nearby pages</h3>
         <ul class="plain">
-          <% locations.filter(l => l.slug !== loc.slug).forEach(l => { %><li><a href="/location/<%= l.slug %>/"><%= l.name %></a></li><% }) %>
+          <% locations.filter(l => l.slug !== loc.slug && l.group === loc.group).slice(0, 8).forEach(l => { %><li><a href="/location/<%= l.slug %>/"><%= l.name %></a></li><% }) %>
+          <li><a href="/location/">All locations &raquo;</a></li>
         </ul>
       </div>
     </aside>

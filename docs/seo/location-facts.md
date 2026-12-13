@@ -40,6 +40,12 @@ Each page gives that station's real train and metro route to Marol Naka:
 
 Stations: Dahisar, Borivali, Kandivali, Malad, Goregaon, Ram Mandir, Jogeshwari, Vile Parle,
 Santacruz, Khar, Bandra (BKC), Mahim, Dadar. Andheri already has its own page.
+
+South Mumbai (added 2026-12-13): Churchgate, Marine Lines, Charni Road, Grant Road, Mumbai Central,
+Mahalaxmi, Lower Parel, Prabhadevi, Matunga Road (mainly Metro 3 Aqua Line, direct).
+
+Mira Road to Virar (added 2026-12-13): Mira Road, Bhayandar, Naigaon, Vasai Road, Nallasopara, Virar
+(Western line to Andheri, changing at Borivali if the fast train skips Andheri).
 URLs follow `/location/near-<station>-spa/`.
 
 ⚠️ Before relying on these routes, staff should confirm the metro routes once. The pages are honest

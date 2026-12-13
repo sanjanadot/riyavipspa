@@ -372,4 +372,209 @@ const western = [
   }),
 ];
 
-module.exports = [...nearby.map((l) => ({ group: 'nearby', ...l })), ...western];
+// ---------- South Mumbai (Western line) ----------
+// Metro Line 3 (Aqua) runs from South Mumbai straight to Marol Naka.
+const south = [
+  west({
+    group: 'south', area: 'Churchgate', distance: 'Metro 3 (Aqua) direct to Marol Naka',
+    landmarks: ['Churchgate Station', 'Churchgate Metro (Line 3)', 'Nariman Point', 'Marine Drive'],
+    metaDesc: 'Spa from Churchgate and Nariman Point – Metro 3 (Aqua Line) runs direct to Marol Naka for Riya VIP SPA, Andheri East. Massage from ₹1500. Call 85828 20888.',
+    intro: [
+      'Churchgate is at the very start of the Western line, and Metro Line 3 (Aqua Line) now connects it directly to Marol Naka – no change of trains. Office-goers from Nariman Point and Fort can be with us on a single metro ride.',
+      'Because the trip is longer, Churchgate guests usually book a full 60–75 minute therapy such as hot stone or deep tissue massage, often at the weekend.',
+    ],
+    directions: [L3('Churchgate Metro'), WR('Churchgate (fast trains)')],
+    routeAnswer: 'Take Metro Line 3 (Aqua Line) from Churchgate Metro straight to Marol Naka, or a fast Western Railway train to Andheri and Metro Line 1 for 4 stops.',
+    popular: ['hot-stone-massage', 'deep-tissue-massage', 'four-hand-massage', 'swedish-massage'],
+    faqs: [{ q: 'Is there a direct metro from Churchgate to Andheri East?', a: 'Yes. Metro Line 3 (Aqua Line) runs from Churchgate directly to Marol Naka in Andheri East, close to Riya VIP SPA.' }],
+  }),
+  west({
+    group: 'south', area: 'Marine Lines', distance: 'Western line or Metro 3 to Marol Naka',
+    landmarks: ['Marine Lines Station', 'Marine Drive', 'Kalbadevi', 'Metro Cinema'],
+    metaDesc: 'Spa from Marine Lines – reach Riya VIP SPA in Andheri East by Western line to Andheri or Metro 3 (Aqua Line) to Marol Naka. Full body massage from ₹1500.',
+    intro: [
+      'From Marine Lines, take a Western line train to Andheri and change to Metro Line 1, or walk to a nearby Metro Line 3 (Aqua Line) station such as Kalbadevi or Churchgate and ride straight to Marol Naka.',
+      'Guests from Marine Lines and Kalbadevi often pair the trip with an aroma oil or Balinese massage for a slow, restful afternoon.',
+    ],
+    directions: [WR('Marine Lines'), L3('Kalbadevi or Churchgate Metro')],
+    routeAnswer: 'Take a Western Railway train from Marine Lines to Andheri and Metro Line 1 for 4 stops, or Metro Line 3 (Aqua Line) from Kalbadevi or Churchgate straight to Marol Naka.',
+    popular: ['aroma-oil-massage', 'balinese-massage', 'swedish-massage', 'foot-reflexology'],
+    faqs: [{ q: 'Which metro station is closest to Marine Lines?', a: 'Kalbadevi and Churchgate stations on Metro Line 3 (Aqua Line) are both close by, and both run directly to Marol Naka.' }],
+  }),
+  west({
+    group: 'south', area: 'Charni Road', distance: 'Metro 3 from Girgaon, direct',
+    landmarks: ['Charni Road Station', 'Girgaon Chowpatty', 'Girgaon Metro (Line 3)'],
+    metaDesc: 'Spa from Charni Road and Girgaon – Metro 3 (Aqua Line) from Girgaon runs straight to Marol Naka for Riya VIP SPA, Andheri East. Massage from ₹1500.',
+    intro: [
+      'Charni Road guests can walk to Girgaon station on Metro Line 3 (Aqua Line) and ride straight to Marol Naka. The Western line to Andheri with a change to Metro Line 1 also works well.',
+      'Girgaon and Charni Road guests often choose a relaxing Swedish massage or a couple massage for a weekend treat.',
+    ],
+    directions: [L3('Girgaon Metro'), WR('Charni Road')],
+    routeAnswer: 'Take Metro Line 3 (Aqua Line) from Girgaon straight to Marol Naka, or a Western Railway train from Charni Road to Andheri and Metro Line 1 for 4 stops.',
+    popular: ['swedish-massage', 'couple-massage-in-mumbai', 'head-massage', 'oil-massage'],
+    faqs: [{ q: 'How do I reach Riya VIP SPA from Girgaon?', a: 'Girgaon station on Metro Line 3 (Aqua Line) runs directly to Marol Naka in Andheri East – no change of trains needed.' }],
+  }),
+  west({
+    group: 'south', area: 'Grant Road', distance: 'Metro 3 (Aqua) direct to Marol Naka',
+    landmarks: ['Grant Road Station', 'Grant Road Metro (Line 3)', 'Nana Chowk'],
+    metaDesc: 'Spa from Grant Road – take Metro 3 (Aqua Line) from Grant Road straight to Marol Naka for Riya VIP SPA, Andheri East. Massage from ₹1500. Call 85828 20888.',
+    intro: [
+      'Grant Road has its own station on Metro Line 3 (Aqua Line), with a direct ride to Marol Naka. You can also take the Western line to Andheri and change to Metro Line 1.',
+      'Grant Road guests often book a Thai massage or Shiatsu session – both are energising and leave you feeling light for the journey home.',
+    ],
+    directions: [L3('Grant Road Metro'), WR('Grant Road')],
+    routeAnswer: 'Take Metro Line 3 (Aqua Line) from Grant Road straight to Marol Naka, or a Western Railway train to Andheri and Metro Line 1 for 4 stops.',
+    popular: ['thai-massage', 'shiatsu-massage', 'deep-tissue-massage', 'foot-massage'],
+    faqs: [{ q: 'Is there a metro from Grant Road to Andheri East?', a: 'Yes. Grant Road station on Metro Line 3 (Aqua Line) runs directly to Marol Naka in Andheri East.' }],
+  }),
+  west({
+    group: 'south', area: 'Mumbai Central', distance: 'Metro 3 (Aqua) direct to Marol Naka',
+    landmarks: ['Mumbai Central Station', 'Mumbai Central Metro (Line 3)', 'Mumbai Central Bus Depot'],
+    metaDesc: 'Spa from Mumbai Central – Metro 3 (Aqua Line) runs direct to Marol Naka for Riya VIP SPA, Andheri East. Ideal after a long train or bus journey into Mumbai.',
+    intro: [
+      'Mumbai Central is a busy terminus for outstation trains and buses, and Metro Line 3 (Aqua Line) runs from here straight to Marol Naka. It is an easy way to recover after a long overnight journey into the city.',
+      'Travellers arriving at Mumbai Central often choose a Swedish or deep tissue massage to ease stiffness from hours of sitting, or foot reflexology for swollen feet.',
+    ],
+    directions: [L3('Mumbai Central Metro'), WR('Mumbai Central')],
+    routeAnswer: 'Take Metro Line 3 (Aqua Line) from Mumbai Central straight to Marol Naka, or a Western Railway train to Andheri and Metro Line 1 for 4 stops.',
+    popular: ['swedish-massage', 'deep-tissue-massage', 'foot-reflexology', 'head-massage'],
+    faqs: [{ q: 'Can I come for a massage straight after arriving at Mumbai Central?', a: 'Yes. Take Metro Line 3 directly to Marol Naka. Please call 85828 20888 first if you have luggage so we can make space and confirm a slot.' }],
+  }),
+  west({
+    group: 'south', area: 'Mahalaxmi', distance: 'Metro 3 (Aqua) direct to Marol Naka',
+    landmarks: ['Mahalaxmi Station', 'Mahalaxmi Metro (Line 3)', 'Mahalaxmi Racecourse'],
+    metaDesc: 'Spa from Mahalaxmi – Metro 3 (Aqua Line) from Mahalaxmi runs straight to Marol Naka for Riya VIP SPA, Andheri East. Full body massage from ₹1500.',
+    intro: [
+      'Mahalaxmi has a station on Metro Line 3 (Aqua Line) with a direct ride to Marol Naka. The Western line to Andheri with a change to Metro Line 1 is the other easy option.',
+      'Guests from Mahalaxmi and the racecourse area often book a hot stone or aroma oil massage for an indulgent weekend session.',
+    ],
+    directions: [L3('Mahalaxmi Metro'), WR('Mahalaxmi')],
+    routeAnswer: 'Take Metro Line 3 (Aqua Line) from Mahalaxmi straight to Marol Naka, or a Western Railway train to Andheri and Metro Line 1 for 4 stops.',
+    popular: ['hot-stone-massage', 'aroma-oil-massage', 'balinese-massage', 'couple-massage-in-mumbai'],
+    faqs: [{ q: 'Is Mahalaxmi on the Aqua Line?', a: 'Yes. Mahalaxmi is a Metro Line 3 (Aqua Line) station, and the line runs directly to Marol Naka near Riya VIP SPA.' }],
+  }),
+  west({
+    group: 'south', area: 'Lower Parel', distance: 'Western line or Metro 3 from Worli',
+    landmarks: ['Lower Parel Station', 'Phoenix Palladium', 'Kamala Mills', 'Worli'],
+    metaDesc: 'Spa from Lower Parel and Kamala Mills – reach Riya VIP SPA in Andheri East by Western line to Andheri or Metro 3 from Worli. Massage from ₹1500.',
+    intro: [
+      'Lower Parel\'s office towers and mills compounds are a fast Western line ride from Andheri, where you change to Metro Line 1. Metro Line 3 (Aqua Line) stations in nearby Worli also run straight to Marol Naka.',
+      'Lower Parel professionals often book a deep tissue or trigger point massage to undo long hours at a desk.',
+    ],
+    directions: [WR('Lower Parel'), L3('Science Museum or Acharya Atre Chowk (Worli)')],
+    routeAnswer: 'Take a Western Railway train from Lower Parel to Andheri and Metro Line 1 for 4 stops, or Metro Line 3 (Aqua Line) from a Worli station straight to Marol Naka.',
+    popular: ['deep-tissue-massage', 'trigger-point-massage', 'four-hand-massage', 'head-massage'],
+    faqs: [{ q: 'Can I come after work from Lower Parel?', a: 'Yes. We are open until 10 PM every day. Book an evening slot on WhatsApp at 85828 20888.' }],
+  }),
+  west({
+    group: 'south', area: 'Prabhadevi', distance: 'Metro 3 from Siddhivinayak, direct',
+    landmarks: ['Prabhadevi Station', 'Siddhivinayak Temple', 'Siddhivinayak Metro (Line 3)'],
+    metaDesc: 'Spa from Prabhadevi – Metro 3 (Aqua Line) from Siddhivinayak runs straight to Marol Naka for Riya VIP SPA, Andheri East. Massage from ₹1500. Call 85828 20888.',
+    intro: [
+      'Prabhadevi guests can take Metro Line 3 (Aqua Line) from Siddhivinayak station straight to Marol Naka, or the Western line from Prabhadevi to Andheri and change to Metro Line 1.',
+      'Many Prabhadevi guests book a calm Swedish or Balinese massage for a peaceful end to the week.',
+    ],
+    directions: [L3('Siddhivinayak Metro'), WR('Prabhadevi')],
+    routeAnswer: 'Take Metro Line 3 (Aqua Line) from Siddhivinayak straight to Marol Naka, or a Western Railway train from Prabhadevi to Andheri and Metro Line 1 for 4 stops.',
+    popular: ['swedish-massage', 'balinese-massage', 'foot-reflexology', 'oil-massage'],
+    faqs: [{ q: 'Which metro station serves Prabhadevi?', a: 'Siddhivinayak station on Metro Line 3 (Aqua Line), which runs directly to Marol Naka.' }],
+  }),
+  west({
+    group: 'south', area: 'Matunga Road', distance: 'Western line or Metro 3 from Dadar',
+    landmarks: ['Matunga Road Station', 'Matunga', 'Dadar Metro (Line 3)'],
+    metaDesc: 'Spa from Matunga Road – reach Riya VIP SPA in Andheri East by Western line to Andheri or Metro 3 (Aqua Line) from Dadar. Full body massage from ₹1500.',
+    intro: [
+      'From Matunga Road, take a Western line train to Andheri and change to Metro Line 1, or go one stop to Dadar and take Metro Line 3 (Aqua Line) straight to Marol Naka.',
+      'Matunga guests often book a foot reflexology or head massage add-on with their full body session.',
+    ],
+    directions: [WR('Matunga Road'), L3('Dadar Metro')],
+    routeAnswer: 'Take a Western Railway train from Matunga Road to Andheri and Metro Line 1 for 4 stops, or Metro Line 3 (Aqua Line) from Dadar straight to Marol Naka.',
+    popular: ['full-body-massage', 'foot-reflexology', 'head-massage', 'thai-massage'],
+    faqs: [{ q: 'Do fast trains stop at Matunga Road?', a: 'Matunga Road is served by slow Western line trains. Take a slow train to Andheri, or change at Dadar for a fast train or Metro Line 3.' }],
+  }),
+];
+
+// ---------- Mira Road to Virar (Western line, beyond Dahisar) ----------
+const VIRAR_TIP = 'Check that your fast train stops at Andheri; if not, change to a slow train at Borivali.';
+const north = [
+  west({
+    group: 'north', area: 'Mira Road', distance: 'Western line to Andheri, then Metro 1',
+    landmarks: ['Mira Road Station', 'Shanti Nagar', 'Mira-Bhayandar Road'],
+    metaDesc: 'Spa for Mira Road guests – Riya VIP SPA in Andheri East is a Western line ride to Andheri plus Metro 1 to Marol Naka. Full body massage from ₹1500.',
+    intro: [
+      'From Mira Road, take a Western line train to Andheri and change to Metro Line 1 for Marol Naka. You can also reach Dahisar East by road and take Metro Line 7 down the Western Express Highway.',
+      'Mira Road guests usually make a longer visit worthwhile – a couple massage or a 75-minute hot stone session is a popular weekend plan.',
+    ],
+    directions: [WR('Mira Road'), L7('Dahisar East (a short road trip from Mira Road)')],
+    routeAnswer: 'Take a Western Railway train from Mira Road to Andheri and Metro Line 1 for 4 stops to Marol Naka, or travel to Dahisar East and take Metro Line 7.',
+    popular: ['couple-massage-in-mumbai', 'hot-stone-massage', 'swedish-massage', 'deep-tissue-massage'],
+    faqs: [{ q: 'Is Riya VIP SPA worth the trip from Mira Road?', a: 'Many guests from beyond Dahisar plan a longer 60–75 minute therapy. Book ahead on WhatsApp so there is no waiting when you arrive.' }],
+  }),
+  west({
+    group: 'north', area: 'Bhayandar', distance: 'Western line to Andheri, then Metro 1',
+    landmarks: ['Bhayandar Station', 'Bhayandar West', 'Uttan Road'],
+    metaDesc: 'Spa for Bhayandar guests – reach Riya VIP SPA in Andheri East by Western line to Andheri and Metro 1 to Marol Naka. Massage from ₹1500. Call 85828 20888.',
+    intro: [
+      'Bhayandar guests take a Western line train to Andheri and change to Metro Line 1 for Marol Naka. Weekend mornings are usually the most comfortable time to travel.',
+      'Popular choices with Bhayandar guests are Thai massage and Balinese massage for a full reset after a busy week.',
+    ],
+    directions: [WR('Bhayandar')],
+    routeAnswer: 'Take a Western Railway train from Bhayandar to Andheri, then Metro Line 1 for 4 stops to Marol Naka.',
+    popular: ['thai-massage', 'balinese-massage', 'aroma-oil-massage', 'foot-reflexology'],
+    faqs: [{ q: 'When is the best time to travel from Bhayandar?', a: 'Late mornings and weekends avoid the worst of the rush on the Western line. We are open every day from 10 AM.' }],
+  }),
+  west({
+    group: 'north', area: 'Naigaon', distance: 'Western line to Andheri, then Metro 1',
+    landmarks: ['Naigaon Station', 'Naigaon East', 'Juchandra'],
+    metaDesc: 'Spa for Naigaon guests – Riya VIP SPA in Andheri East is a Western line trip to Andheri plus Metro 1 to Marol Naka. Full body massage from ₹1500.',
+    intro: [
+      'From Naigaon, take a Western line train towards Andheri and change to Metro Line 1 for Marol Naka. ' + VIRAR_TIP,
+      'Naigaon guests often combine a deep tissue massage with foot reflexology for a complete recovery session.',
+    ],
+    directions: [WR('Naigaon'), VIRAR_TIP],
+    routeAnswer: 'Take a Western Railway train from Naigaon to Andheri (changing at Borivali if needed), then Metro Line 1 for 4 stops to Marol Naka.',
+    popular: ['deep-tissue-massage', 'foot-reflexology', 'swedish-massage', 'head-massage'],
+    faqs: [{ q: 'Can I book a combined massage session?', a: 'Yes. Ask for a full body massage with a foot reflexology or head massage add-on when you book on WhatsApp at 85828 20888.' }],
+  }),
+  west({
+    group: 'north', area: 'Vasai Road', distance: 'Western line to Andheri, then Metro 1',
+    landmarks: ['Vasai Road Station', 'Vasai West', 'Vasai Fort'],
+    metaDesc: 'Spa for Vasai guests – reach Riya VIP SPA in Andheri East by Western line from Vasai Road to Andheri and Metro 1 to Marol Naka. Massage from ₹1500.',
+    intro: [
+      'Vasai Road guests take a Western line train to Andheri and change to Metro Line 1 for Marol Naka. ' + VIRAR_TIP,
+      'Because the journey is longer, Vasai guests usually book a full 60–75 minute therapy or a couple massage and make a day of it.',
+    ],
+    directions: [WR('Vasai Road'), VIRAR_TIP],
+    routeAnswer: 'Take a Western Railway train from Vasai Road to Andheri (changing at Borivali if needed), then Metro Line 1 for 4 stops to Marol Naka.',
+    popular: ['couple-massage-in-mumbai', 'hot-stone-massage', 'four-hand-massage', 'thai-massage'],
+    faqs: [{ q: 'Do Vasai fast trains stop at Andheri?', a: 'Many do, but not all. Check the train before boarding, or change to a slow train at Borivali for Andheri.' }],
+  }),
+  west({
+    group: 'north', area: 'Nallasopara', distance: 'Western line to Andheri, then Metro 1',
+    landmarks: ['Nallasopara Station', 'Nallasopara East', 'Nallasopara West'],
+    metaDesc: 'Spa for Nallasopara guests – Riya VIP SPA in Andheri East is a Western line ride to Andheri plus Metro 1 to Marol Naka. Full body massage from ₹1500.',
+    intro: [
+      'From Nallasopara, take a Western line train to Andheri and change to Metro Line 1 for Marol Naka. ' + VIRAR_TIP,
+      'Nallasopara guests often choose an aroma oil or Swedish massage – deeply relaxing after a long week of commuting.',
+    ],
+    directions: [WR('Nallasopara'), VIRAR_TIP],
+    routeAnswer: 'Take a Western Railway train from Nallasopara to Andheri (changing at Borivali if needed), then Metro Line 1 for 4 stops to Marol Naka.',
+    popular: ['aroma-oil-massage', 'swedish-massage', 'oil-massage', 'foot-massage'],
+    faqs: [{ q: 'Which massage helps after a long daily commute?', a: 'Swedish massage (₹1500) relaxes the whole body, while deep tissue (₹2500) targets a sore back and neck from long train rides.' }],
+  }),
+  west({
+    group: 'north', area: 'Virar', distance: 'Western line to Andheri, then Metro 1',
+    landmarks: ['Virar Station', 'Virar West', 'Jivdani Temple'],
+    metaDesc: 'Spa for Virar guests – reach Riya VIP SPA in Andheri East by Western line from Virar to Andheri and Metro 1 to Marol Naka. Massage from ₹1500. Call 85828 20888.',
+    intro: [
+      'Virar is the northern end of the Western suburban line. Take a train towards Andheri and change to Metro Line 1 for Marol Naka. ' + VIRAR_TIP,
+      'Virar guests usually plan a weekend visit and choose a longer therapy – four hand massage or a 75-minute hot stone massage are favourites.',
+    ],
+    directions: [WR('Virar'), VIRAR_TIP],
+    routeAnswer: 'Take a Western Railway train from Virar to Andheri (changing at Borivali if needed), then Metro Line 1 for 4 stops to Marol Naka.',
+    popular: ['four-hand-massage', 'hot-stone-massage', 'couple-massage-in-mumbai', 'deep-tissue-massage'],
+    faqs: [{ q: 'Should I book ahead if I am coming from Virar?', a: 'Yes, please. Message us on WhatsApp at 85828 20888 with your expected arrival time so your therapist and room are ready.' }],
+  }),
+];
+
+module.exports = [...nearby.map((l) => ({ group: 'nearby', ...l })), ...western, ...south, ...north];

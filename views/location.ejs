@@ -1,5 +1,5 @@
 <%- include('partials/head') %>
-<%- include('partials/page-hero', { heading: 'Spa Near Andheri, Marol, Powai & Western Line', sub: 'Easy to reach from Andheri, Marol, Sakinaka, Powai, the airport and every Western line station from Dahisar to Dadar – 15% to 20% off your first visit.', crumbs: [{ label: 'Location' }] }) %>
+<%- include('partials/page-hero', { heading: 'Spa Near Andheri, Marol, Powai & Western Line', sub: 'Easy to reach from Andheri, Marol, Sakinaka, Powai, the airport and every Western line station from Churchgate to Virar – 15% to 20% off your first visit.', crumbs: [{ label: 'Location' }] }) %>
 
 <section class="section">
   <div class="container split">
@@ -15,11 +15,11 @@
   </div>
 </section>
 
-<% [['nearby', 'Near You', 'Spa Near Andheri East, Marol & Powai'], ['western', 'Western Line', 'Spa Near Western Line Stations']].forEach(([g, eyebrow, heading], i) => { %>
-<section class="section<%= i === 0 ? ' section--soft' : '' %>">
+<% [['nearby', 'Near You', 'Spa Near Andheri East, Marol & Powai'], ['western', 'Western Line', 'Spa Near Western Line Stations'], ['south', 'South Mumbai', 'Spa Near South Mumbai Stations'], ['north', 'Mira Road to Virar', 'Spa for Mira Road, Vasai & Virar Guests']].forEach(([g, eyebrow, heading], i) => { %>
+<section class="section<%= i % 2 === 0 ? ' section--soft' : '' %>">
   <div class="container">
     <div class="section__head"><span class="eyebrow"><%= eyebrow %></span><h2><%= heading %></h2>
-      <% if (g === 'western') { %><p>Coming from the Western suburbs? Every page below shows the quickest train and metro route from that station to our spa at Marol Naka, Andheri East.</p><% } %></div>
+      <% if (g !== 'nearby') { %><p>Every page below shows the quickest train and metro route from that station to our spa at Marol Naka, Andheri East.</p><% } %></div>
     <div class="grid grid--3">
       <% locations.filter(l => l.group === g).forEach(l => { %>
         <article class="card loc-card">
