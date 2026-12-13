@@ -6,18 +6,20 @@ const path = require('path');
 const services = require('../data/services');
 const locations = require('../data/locations');
 const { posts } = require('../data/content');
-const { serviceImage, locationImage, postImage } = require('../lib/images');
+const { serviceImage, locationImage, postImage, heroImages } = require('../lib/images');
 
 const recs = [
   ...services.all.map(serviceImage).filter(Boolean),
   ...locations.map(locationImage),
   ...[...posts].sort((a, b) => b.date.localeCompare(a.date)).map(postImage),
+  ...heroImages,
 ];
 
 (async () => {
   let got = 0, skipped = 0;
   for (const r of recs) {
-    for (const [file, w, h] of [[r.src, 1200, 900], [r.src600, 600, 450]]) {
+    const sizes = r.src960 ? [[r.src, 1920, 1080], [r.src960, 960, 540]] : [[r.src, 1200, 900], [r.src600, 600, 450]];
+    for (const [file, w, h] of sizes) {
       const out = path.join(__dirname, '..', 'public', file);
       if (fs.existsSync(out)) { skipped++; continue; }
       fs.mkdirSync(path.dirname(out), { recursive: true });

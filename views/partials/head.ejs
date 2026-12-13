@@ -19,7 +19,7 @@
   <meta property="og:title" content="<%= title %>">
   <meta property="og:description" content="<%= description %>">
   <meta property="og:url" content="<%= canonical %>">
-  <% const og = ogImage ? { url: site.domain + ogImage.src, w: 1200, h: 900, alt: ogImage.alt } : { url: site.domain + '/images/og-image.png', w: 1200, h: 630, alt: site.name + ' – full body spa center in Andheri East, Mumbai' }; %>
+  <% const og = ogImage ? { url: site.domain + ogImage.src, w: ogImage.w || 1200, h: ogImage.h || 900, alt: ogImage.alt } : { url: site.domain + '/images/og-image.png', w: 1200, h: 630, alt: site.name + ' – full body spa center in Andheri East, Mumbai' }; %>
   <meta property="og:image" content="<%= og.url %>">
   <meta property="og:image:width" content="<%= og.w %>">
   <meta property="og:image:height" content="<%= og.h %>">

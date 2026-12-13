@@ -2,9 +2,11 @@
 
 <section class="hero">
   <div class="hero__slides">
-    <div class="hero__slide hero__slide--1 is-active"></div>
-    <div class="hero__slide hero__slide--2"></div>
-    <div class="hero__slide hero__slide--3"></div>
+    <% heroImages.forEach((h, i) => { %>
+    <div class="hero__slide hero__slide--<%= i + 1 %><%= i === 0 ? ' is-active' : '' %>">
+      <img class="hero__img" src="<%= h.src960 %>" srcset="<%= h.src960 %> 960w, <%= h.src %> 1920w" sizes="100vw" alt="<%= h.alt %>" width="1920" height="1080" <%- i === 0 ? 'fetchpriority="high"' : 'loading="lazy"' %> decoding="async">
+    </div>
+    <% }) %>
   </div>
   <div class="container hero__content">
     <span class="eyebrow eyebrow--light">Welcome to <%= site.name %></span>

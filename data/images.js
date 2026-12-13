@@ -46,4 +46,11 @@ const locationPool = [
 // Different crops so pages that share a photo still get a distinct image
 const CROPS = ['', '&crop=focalpoint&fp-x=0.35&fp-y=0.45&fp-z=1.4', '&crop=focalpoint&fp-x=0.65&fp-y=0.55&fp-z=1.4'];
 
-module.exports = { services, locationPool, CROPS };
+// Home page hero slider (wide 16:9 crops)
+const hero = [
+  { file: 'full-body-spa-center-andheri-east-hot-stone-massage', id: 'photo-1600334129128-685c5582fd35', alt: 'Hot stone massage with white flowers – full body spa center in Andheri East, Mumbai' },
+  { file: 'full-body-massage-andheri-east-relaxing-spa', id: 'photo-1544161515-4ab6ce6db874', alt: 'Woman relaxing during a full body massage at a spa in Andheri East, Mumbai' },
+  { file: 'spa-near-marol-naka-metro-aromatherapy', id: 'photo-1620733723572-11c53f73a416', alt: 'Aromatherapy diffuser, candles and fresh towel – spa near Marol Naka Metro, Andheri East' },
+];
+
+module.exports = { services, locationPool, CROPS, hero };

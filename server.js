@@ -10,7 +10,7 @@ const { faqs, testimonials, offers, steps, posts } = require('./data/content');
 posts.sort((a, b) => b.date.localeCompare(a.date)); // newest first everywhere
 
 // Attach photos (file names, alt text) – see data/images.js
-const { serviceImage, locationImage, postImage } = require('./lib/images');
+const { serviceImage, locationImage, postImage, heroImages } = require('./lib/images');
 services.all.forEach((s) => { s.img = serviceImage(s); });
 locations.forEach((l, i) => { l.img = locationImage(l, i); });
 posts.forEach((p, i) => { p.img = postImage(p, i); });
@@ -83,7 +83,7 @@ const N = site.name;
 app.get('/', page('home', {
   title: `Full Body Spa Center in Andheri East, Mumbai | ${N}`,
   description: `${N} is a full body spa center in Andheri East near Marol Naka Metro – Swedish, Thai, deep tissue & couple massage from ₹${site.startingPrice}. Open daily.`,
-  featured: services.featured, grid: services.grid, faqs, offers, steps, testimonials,
+  featured: services.featured, grid: services.grid, faqs, offers, steps, testimonials, heroImages, ogImage: { src: heroImages[0].src, alt: heroImages[0].alt, w: 1920, h: 1080 },
 }));
 
 app.get('/services/', page('services', {
@@ -251,7 +251,7 @@ app.get('/robots.txt', (req, res) => res.type('text/plain').send(`User-agent: *\
 app.get('/sitemap.xml', (req, res) => {
   res.type('application/xml').send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${sitemapUrls().map(([u, pr, d, imgs]) => {
     // home & gallery list every service photo
-    const list = imgs || (u === '/' || u === '/gallery/' || u === '/services/' ? services.all.map((x) => x.img) : []);
+    const list = imgs || (u === '/' ? [...heroImages, ...services.all.map((x) => x.img)] : u === '/gallery/' || u === '/services/' ? services.all.map((x) => x.img) : []);
     const imgXml = list.filter(Boolean).map((im) => `<image:image><image:loc>${site.domain}${im.src}</image:loc></image:image>`).join('');
     return `  <url><loc>${site.domain}${u}</loc><lastmod>${d || CONTENT_UPDATED}</lastmod><priority>${pr}</priority>${imgXml}</url>`;
   }).join('\n')}\n</urlset>`);

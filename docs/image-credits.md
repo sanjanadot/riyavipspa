@@ -37,3 +37,6 @@ Downloaded 2026-12-13 with `npm run images` (see data/images.js and lib/images.j
 | Location & blog pool #12 | https://images.unsplash.com/photo-1749131871347-6d211039ac3e |
 | Location & blog pool #13 | https://images.unsplash.com/photo-1757689373248-a6cd07328ba5 |
 | Location & blog pool #14 | https://images.unsplash.com/photo-1757689314932-bec6e9c39e51 |
+| Home hero slide 1 | https://images.unsplash.com/photo-1600334129128-685c5582fd35 |
+| Home hero slide 2 | https://images.unsplash.com/photo-1544161515-4ab6ce6db874 |
+| Home hero slide 3 | https://images.unsplash.com/photo-1620733723572-11c53f73a416 |
