@@ -84,12 +84,12 @@ const services = [
   { slug: 'balinese-massage', name: 'Balinese Massage', price: 2000, duration: '60 min', icon: 'lotus', short: 'Island-inspired blend of stretches, acupressure and oil.' },
   { slug: 'four-hand-massage', name: 'Four Hand Massage', price: 4000, duration: '60 min', icon: 'hand', short: 'Two therapists, perfectly synchronised – double the bliss.' },
   {
-    slug: 'model-companionship-service', name: 'Model Companionship', menu: true, featured: true,
+    slug: 'model-companionship-service', name: 'Model Services', menu: true, featured: true,
     price: null, duration: 'On request', icon: 'heart',
-    short: 'Professional, non-sexual social companionship for approved events and visits.',
-    intro: 'Our Model Companionship service provides professional, non-sexual company for approved social settings, events and visits. Availability, age eligibility, conduct and final arrangements are confirmed directly before booking.',
-    what: 'This is a non-sexual companionship service. Guests and models must follow applicable laws, property rules and a respectful code of conduct. Romantic or sexual activity is not offered or permitted.',
-    benefits: ['Professional social company', 'A respectful, pre-approved booking process', 'Suitable for appropriate public or private events', 'Clear expectations confirmed before arrival', 'Privacy and discretion', 'Flexible duration on request'],
+    short: 'Professional, non-sexual model companionship for approved Mumbai events and visits.',
+    intro: 'Our Model Services in Mumbai provide professional, non-sexual company for approved social settings, events and visits. Availability, age eligibility, conduct and final arrangements are confirmed directly before booking.',
+    what: 'This is a non-sexual Mumbai companionship service. Guests and models must follow applicable laws, property rules and a respectful code of conduct. Romantic or sexual activity is not offered or permitted.',
+    benefits: ['Professional social company', 'Available for approved Mumbai events and visits', 'A respectful, pre-approved booking process', 'Clear expectations confirmed before arrival', 'Privacy and discretion', 'Flexible duration on request'],
   },
 ];
 
@@ -112,8 +112,9 @@ const gridOrder = [
   'head-massage', 'swedish-massage', 'full-body-massage', 'thai-massage',
   'shiatsu-massage', 'trigger-point-massage', 'foot-massage', 'oil-massage',
   'balinese-massage', 'deep-tissue-massage', 'couple-massage-in-mumbai', 'four-hand-massage',
+  'model-companionship-service',
 ];
-const featuredOrder = ['full-body-massage', 'thai-massage', 'aroma-oil-massage', 'couple-massage-in-mumbai', 'foot-reflexology'];
+const featuredOrder = ['full-body-massage', 'thai-massage', 'aroma-oil-massage', 'couple-massage-in-mumbai', 'foot-reflexology', 'model-companionship-service'];
 
 const bySlug = (slug) => services.find((s) => s.slug === slug);
 
