@@ -69,7 +69,7 @@ function forService(s) {
   return build([
     { q: `What is ${s.name}?`, a: s.what || s.short },
     { q: `How long is a ${s.name} session?`, a: `A standard ${s.name} session at ${site.name} is ${s.duration}.` },
-    { q: `What is the price of ${s.name} in Andheri East?`, a: `${s.name} costs ₹${s.price} for ${s.duration} at ${site.name}, near Marol Naka Metro. See our Pricing page for all therapies.` },
+    { q: `What is the price of ${s.name} in Andheri East?`, a: s.price == null ? `${s.name} availability and pricing are confirmed on request at ${site.name}, near Marol Naka Metro. Contact us for details.` : `${s.name} costs ₹${s.price} for ${s.duration} at ${site.name}, near Marol Naka Metro. See our Pricing page for all therapies.` },
     ...(benefits ? [{ q: `What are the benefits of ${s.name}?`, a: `Guests book ${s.name} for ${benefits}.` }] : []),
     { q: `Is ${s.name} good for first-timers?`, a: s.slug === 'swedish-massage' || s.slug === 'full-body-massage' ? `Yes – ${s.name} is one of the best choices for a first visit, with comfortable pressure you can adjust.` : `Yes. Tell your therapist it is your first time and they will adjust the pressure and explain each step of the ${s.name}.` },
     { q: `How do I book ${s.name}?`, a: `Call or WhatsApp ${P}, or message us on Telegram and mention ${s.name}. We are open every day from 10 AM to 10 PM.` },

@@ -65,7 +65,7 @@ const TG_ICON = '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentCo
 app.locals.tgIcon = TG_ICON;
 app.locals.tgBtn = (cls = '', label = 'Telegram') =>
   `<a href="${site.telegram}" target="_blank" rel="noopener" class="btn btn--tg ${cls}">${TG_ICON} ${label}</a>`;
-app.locals.inr = (n) => '₹' + Number(n).toLocaleString('en-IN');
+app.locals.inr = (n) => n == null ? 'Price on request' : '₹' + Number(n).toLocaleString('en-IN');
 
 app.use((req, res, next) => {
   res.locals.path = req.path;
@@ -108,7 +108,7 @@ app.get('/services/:slug/', (req, res, next) => {
   if (!service) return next();
   res.render('service', {
     title: `${service.name} in Andheri East | ${N}`,
-    description: metaDesc(`${service.name} in Andheri East, Mumbai at ${N}.`, service.short, `${service.duration} from ₹${service.price}.`, `Call ${site.phone}.`, 'Book today.'),
+    description: metaDesc(`${service.name} in Andheri East, Mumbai at ${N}.`, service.short, service.price == null ? 'Availability and pricing confirmed on request.' : `${service.duration} from ₹${service.price}.`, `Call ${site.phone}.`, 'Book today.'),
     service, others: services.all.filter((s) => s.slug !== service.slug),
     seoContent: SEO.service(service), pageFaqs: FAQ.forService(service), faqTitle: `${service.name} – FAQs`,
     ogType: 'article', ogImage: service.img,
@@ -290,7 +290,7 @@ app.get('/llms.txt', (req, res) => {
     line('/contact-us/', 'Contact, address and map'),
     '',
     '## Massage services',
-    ...services.all.map((s) => `- [${s.name}](${site.domain}/services/${s.slug}/): ₹${s.price}, ${s.duration}. ${s.short}`),
+    ...services.all.map((s) => `- [${s.name}](${site.domain}/services/${s.slug}/): ${s.price == null ? 'Price on request' : '₹' + s.price}, ${s.duration}. ${s.short}`),
     '',
     '## Locations served',
     ...locations.map((l) => `- [${l.name}](${site.domain}/location/${l.slug}/): ${l.distance}.`),

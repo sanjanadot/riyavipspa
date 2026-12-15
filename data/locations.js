@@ -4,11 +4,16 @@
 // Metro facts: Line 1 (Blue, Versova–Ghatkopar) and Line 3 (Aqua) both stop at
 // Marol Naka, our nearest station.
 
-const make = (o) => ({
-  slug: `near-${o.area.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-spa`,
-  name: `Near ${o.area} Spa`,
-  ...o,
-});
+const make = (o) => {
+  const popular = [...(o.popular || [])];
+  if (!popular.includes('model-companionship-service')) popular.push('model-companionship-service');
+  return {
+    slug: `near-${o.area.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-spa`,
+    name: `Near ${o.area} Spa`,
+    ...o,
+    popular,
+  };
+};
 
 const nearby = [
   make({
